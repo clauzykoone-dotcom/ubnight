@@ -337,7 +337,14 @@ button{cursor:pointer}
 .soonban{display:none}
 /* 2026-12-02 хялбар нүүр: хайлт дээр, бусдыг нууна */
 #browse>.hero,#browse>.nyb,#browse>.promo-sec,#days{display:none!important}
-.stop{display:grid;gap:12px;padding:22px 0 6px}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding:22px 0 6px}
+.sleft{display:grid;gap:12px;min-width:0}
+.stop .hvis{position:static;transform:none;width:100%;margin:0}
+.stop .hvis .shot{height:250px;transform:rotate(1.5deg)}
+.stop .hvis .tabs button{color:var(--fg);border-color:var(--line);background:var(--surface)}
+.stop .hvis .tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:900px){.stop{grid-template-columns:1fr;gap:14px}.stop .hvis{max-width:none!important}.stop .hvis .shot{height:190px;transform:none}}
+.band .exph{position:absolute!important;z-index:1;right:8px;top:8px;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 8px}
 .stop h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;line-height:1.1}
 .stop .ssub{margin:0;color:var(--muted);font-size:16px}
 .field.sq{width:100%;font-size:19px;padding:16px 18px;border-radius:16px;border:2px solid var(--accent)}
@@ -349,7 +356,7 @@ button{cursor:pointer}
 .morein{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px}
 .card .go{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:9px 14px;font-size:15px}
 .plhead{grid-column:1/-1;margin-top:18px}.plhead h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
-.card.pl .band{opacity:.75}.pill.plpill{background:var(--surface2);color:var(--muted);margin-left:6px}
+.band.hasimg .glyph{display:none}.pill.plpill{background:var(--surface2);color:var(--muted);margin-left:6px}
 .plmore{grid-column:1/-1;justify-self:center}
 .plclaim{display:grid;gap:6px;margin:16px 0;padding:14px;border:1px dashed var(--line);border-radius:14px}.plclaim span{color:var(--muted);font-size:14px}
 .soon .nav,.soon #browse,.soon #mine,.soon #dash,.soon #ny{display:none!important}
@@ -613,10 +620,11 @@ button{cursor:pointer}
 <main>
   <section id="browse" class="wrap">
     <div class="stop">
-      <h1>Бар, караоке, ресторан олъё</h1>
-      <p class="ssub">Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.</p>
+      <div class="sleft">
+      <h1 class="only-night">🌙 Бар, караоке, клуб олъё</h1><h1 class="only-day">☀️ Өдрийн хоолны газар олъё</h1>
+      <p class="ssub">Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал. <span class="only-night">Хоолны газар харах бол ☀️ товчийг дар.</span><span class="only-day">Бар, караоке харах бол 🌙 товчийг дар.</span></p>
       <input id="q" class="field sq" type="search" placeholder="🔍 Газрын нэр бичээрэй…" aria-label="Хайх">
-      <div class="tchips" role="group" aria-label="Төрөл"><button data-type="all" aria-pressed="true">✨ Бүгд</button><button data-type="bar" aria-pressed="false">🍸 Bar</button><button data-type="beer" aria-pressed="false">🍺 Beer house</button><button data-type="karaoke" aria-pressed="false">🎤 Karaoke</button><button data-type="restaurant" aria-pressed="false">🍽️ Restaurant</button><button data-type="club" aria-pressed="false">🪩 Night club</button><button data-type="lounge" aria-pressed="false">🛋️ Lounge</button><button data-type="cocktail" aria-pressed="false">🍹 Cocktail bar</button><button data-type="fun" aria-pressed="false">🎳 Sport Lounge bar</button><button data-type="strip" aria-pressed="false">💃 Strip club</button><button data-type="hall" aria-pressed="false">🎉 Event hall</button></div>
+      <div class="tchips" role="group" aria-label="Төрөл"><button data-type="all" aria-pressed="true">✨ Бүгд</button><button class="only-night" data-type="bar" aria-pressed="false">🍸 Bar</button><button class="only-night" data-type="beer" aria-pressed="false">🍺 Beer house</button><button class="only-night" data-type="karaoke" aria-pressed="false">🎤 Karaoke</button><button class="only-day" data-type="restaurant" aria-pressed="false">🍽️ Restaurant</button><button class="only-night" data-type="club" aria-pressed="false">🪩 Night club</button><button class="only-night" data-type="lounge" aria-pressed="false">🛋️ Lounge</button><button class="only-night" data-type="cocktail" aria-pressed="false">🍹 Cocktail bar</button><button class="only-night" data-type="fun" aria-pressed="false">🎳 Sport Lounge bar</button><button class="only-night" data-type="strip" aria-pressed="false">💃 Strip club</button><button class="only-day" data-type="hall" aria-pressed="false">🎉 Event hall</button></div>
       <div class="srow">
       <select id="district" class="field" aria-label="Дүүрэг, аймаг">
         <option value="all">Бүх дүүрэг, аймаг</option>
@@ -635,8 +643,7 @@ button{cursor:pointer}
       <label class="check"><input type="checkbox" id="dealOnly"> 🏷️ Урамшуулалтай</label>
       <label class="check"><input type="checkbox" id="favOnly"> ♥ Хадгалсан</label>
       </div></details>
-    </div>
-    <div class="hero">
+      </div>
       <div class="hvis only-night" id="hvis">
         <!-- Unsplash License photos: Y5PXVs1LpY4 (club), ql98Uga1IvA (karaoke), yLUvnCFI500 (bar) -->
         <div class="shot">
@@ -667,6 +674,8 @@ button{cursor:pointer}
           <button type="button" data-hd="mongol" aria-pressed="false">🥟 Mongolian food</button>
         </div>
       </div>
+    </div>
+    <div class="hero">
       <span class="tag only-night"><i></i>🔥 Өнөө орой сул байгаа газрууд</span><span class="tag only-day"><i></i>🍱 Өнөөдрийн үдийн цай</span>
       <h1 class="only-night"><span data-en="Where are we">Өнөө орой</span> <em data-en="going">хаана</em> <span data-en="tonight?">цугларах вэ?</span></h1><h1 class="only-day"><span data-en="What's for">Өнөөдөр үдэд</span> <em data-en="lunch">юу</em> <span data-en="today?">идэх вэ?</span></h1>
       <p class="only-night">Бар, клуб, караоке, лаунж, эвент заал — <b>сул ширээ, өрөөгөө шууд хараад үнэгүй захиал.</b> Залгаж асуух, дараалал хүлээх хэрэггүй. Бялуу, DJ, буцах жолоочоо хүртэл нэг дор.</p>
@@ -1149,8 +1158,9 @@ function lunchNow(){const el=document.getElementById('lunchNow');if(!el)return;c
   const hs=document.getElementById('hsLunch');if(hs)hs.textContent=L.length;
   el.textContent=h>=11&&h<15?`⏰ Үдийн цайны цаг · одоо ${open} газар нээлттэй`:h<11?`⏰ Үдийн цай 11:00-оос · ${L.length} газар ширээ хүлээж байна`:`🌇 Өнөөдрийн үдийн цай дууслаа · маргааш 11:00-оос`}
 function renderGrid(){
-  const q=S.q.trim().toLowerCase(),day=false;lunchNow();
-  const list=V.filter(v=>(S.type==='all'?(!day||v.lunch):v.type===S.type)&&(S.district==='all'||v.district===S.district)&&(!q||(v.name+' '+v.tagline+' '+(TN[v.type]||'')).toLowerCase().includes(q))&&(!day||!LQ||new RegExp(LQ,'i').test(v.name+' '+v.tagline+' '+(v.lunch||'')))&&(!S.openOnly||openNow(v))&&(!S.freeOnly||freeTonight(v,S.di)>0)&&(!S.favOnly||S.favs.includes(v.id))&&(!S.bdayOnly||pr0(v).bday)&&(!S.dateOnly||v.date)&&(!S.dealOnly||pr0(v).deal));
+  const q=S.q.trim().toLowerCase(),day=isDay();lunchNow();
+  if(S.type!=='all'&&!modeOk(S.type,day)){S.type='all';document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')))}
+  const list=V.filter(v=>(S.type==='all'?modeOk(v.type,day):v.type===S.type)&&(S.district==='all'||v.district===S.district)&&(!q||(v.name+' '+v.tagline+' '+(TN[v.type]||'')).toLowerCase().includes(q))&&(!day||!LQ||new RegExp(LQ,'i').test(v.name+' '+v.tagline+' '+(v.lunch||'')))&&(!S.openOnly||openNow(v))&&(!S.freeOnly||freeTonight(v,S.di)>0)&&(!S.favOnly||S.favs.includes(v.id))&&(!S.bdayOnly||pr0(v).bday)&&(!S.dateOnly||v.date)&&(!S.dealOnly||pr0(v).deal));
   const pr=v=>v.type==='hall'?PKG[0].p:minPrice(v)||0;
   if(S.sort==='free')list.sort((a,b)=>freeTonight(b,S.di)-freeTonight(a,S.di));
   else if(S.sort==='price')list.sort((a,b)=>pr(a)-pr(b));
@@ -1168,7 +1178,7 @@ function renderGrid(){
     const ftxt=pk===null?(lateNight?'Өнөө шөнийн цаг дууссан':'Өнөөдрийн цаг дууссан'):f===0?`${hl(pk)}-д дүүрсэн`:`${hl(pk)}-д ${f} ${unit} сул`;
     const fv=S.favs.includes(v.id);
     return `<div class="cw"><button class="fav" data-fav="${v.id}" aria-pressed="${fv}" aria-label="${esc(v.name)} — ${fv?'хадгалснаас хасах':'хадгалах'}">${fv?'♥':'♡'}</button><button class="card" data-open="${v.id}" style="--h:${v.hue}">
-      <div class="band${v.photos&&v.photos.length?' hasimg':''}">${v.photos&&v.photos.length?`<img class="bimg" src="${esc(v.photos[0])}" alt="" loading="lazy">`:''}<span class="glyph">${esc(v.name[0])}</span><span><span class="pill">${TN[v.type]}</span>${v.adult?'<span class="pill adult">18+</span>':''}${v.own?'<span class="pill own">Таны бар</span>':''}${v.real?'<span class="pill realpill">✓ Бүртгэлтэй</span>':''}</span></div>
+      <div class="band hasimg">${v.photos&&v.photos.length?bandImg(esc(v.photos[0])):bandImg(fbImg(v.type,v.id),1)}<span class="glyph">${esc(v.name[0])}</span><span><span class="pill">${TN[v.type]}</span>${v.adult?'<span class="pill adult">18+</span>':''}${v.own?'<span class="pill own">Таны бар</span>':''}${v.real?'<span class="pill realpill">✓ Бүртгэлтэй</span>':''}</span></div>
       <div class="body">
         <h3>${esc(v.name)}</h3>
         <div class="meta">${esc(v.tagline)}</div>
@@ -1693,13 +1703,21 @@ loadRealVenues();
 /* ---------- Баталгаажаагүй газрууд: OpenStreetMap (© OSM contributors, ODbL) + олон нийтийн утас. Цэс, захиалгагүй; эзэн нь бүртгүүлж баталгаажуулна. ---------- */
 var PLACES=[],PLIM=48,PLLAYER=null;
 function nrm(x){return String(x||'').toLowerCase().replace(/[^0-9a-zа-яөүё]/g,'')}
+/* өдөр: хоолны газар, заал · шөнө: бар, караоке, клуб, стрип г.м. */
+/* картын жишээ зураг: нүүрний Unsplash зургуудаас төрлөөр нь */
+var FBIMG=null;
+function fbImg(t,id){if(!FBIMG){FBIMG={};document.querySelectorAll('#hvis .shot img,#hvisDay .shot img').forEach(i=>FBIMG[i.dataset.k]=i.getAttribute('src'))}
+  let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%997;
+  const k=t==='karaoke'?'karaoke':(t==='club'||t==='strip')?'club':(t==='restaurant'||t==='hall')?['cafe','korean','mongol'][h%3]:'bar';return FBIMG[k]||''}
+function bandImg(src,ex){return src?`<img class="bimg" src="${src}" alt="" loading="lazy">${ex?'<span class="exph">Жишээ зураг</span>':''}`:''}
+function modeOk(t,day){const d=t==='restaurant'||t==='hall';return day?d:!d}
 function placesFor(day){if(!PLACES||!PLACES.length||S.favOnly||S.openOnly||S.freeOnly||S.bdayOnly||S.dealOnly)return [];
   const q=S.q.trim().toLowerCase(),reg=new Set(V.filter(v=>v.real).map(v=>nrm(v.name)));
-  return PLACES.filter(p=>(S.type==='all'?(!day||p.t==='restaurant'):p.t===S.type)&&(S.district==='all'||p.d===S.district)&&(!q||(p.n+' '+(TN[p.t]||'')+' '+p.a).toLowerCase().includes(q))&&!reg.has(nrm(p.n))).sort((a,b)=>(!!b.p-!!a.p)||(b.t!=='restaurant')-(a.t!=='restaurant'))}
+  return PLACES.filter(p=>(S.type==='all'?modeOk(p.t,day):p.t===S.type)&&(S.district==='all'||p.d===S.district)&&(!q||(p.n+' '+(TN[p.t]||'')+' '+p.a).toLowerCase().includes(q))&&!reg.has(nrm(p.n))).sort((a,b)=>(!!b.p-!!a.p)||(b.t!=='restaurant')-(a.t!=='restaurant'))}
 function gmUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.la?p.n+' '+p.la+','+p.lo:p.n+', Улаанбаатар')}
 function placesHtml(L){if(!L||!L.length)return '';
   const cards=L.slice(0,PLIM).map(p=>{let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))%360;
-    return `<div class="cw"><button class="card pl" data-place="${esc(p.i)}" style="--h:${h}"><div class="band"><span class="glyph">${esc(p.n[0])}</span><span><span class="pill">${esc(TN[p.t]||'')}</span><span class="pill plpill">Баталгаажаагүй</span></span></div>
+    return `<div class="cw"><button class="card pl" data-place="${esc(p.i)}" style="--h:${h}"><div class="band hasimg">${bandImg(fbImg(p.t,p.i),1)}<span class="glyph">${esc(p.n[0])}</span><span><span class="pill">${esc(TN[p.t]||'')}</span><span class="pill plpill">Баталгаажаагүй</span></span></div>
       <div class="body"><h3>${esc(p.n)}</h3><div class="meta">${p.d==='—'?'':esc(p.d)+' дүүрэг'}${p.a?(p.d==='—'?'':' · ')+esc(p.a):''}</div>
       <div class="row"><span class="price"><small>${p.p?'📞 '+esc(p.p):'Утас оруулаагүй'}</small></span><span class="go">${p.p?'📞 Залгах':'Дэлгэрэнгүй →'}</span></div></div></button></div>`}).join('');
   return `<div class="plhead"><h3>Бусад газрууд · ${L.length}</h3><p class="hint">UB Night-д хараахан бүртгүүлээгүй газрууд. Сул ширээ, цэс, онлайн захиалга байхгүй, утсаар нь залгаж захиална. Мэдээлэл: © OpenStreetMap оролцогчид.</p></div>${cards}${L.length>PLIM?`<button class="ghost plmore" data-plmore>Цааш үзэх (${L.length-PLIM})</button>`:''}`}
@@ -1952,7 +1970,7 @@ window.UBN_EN = {
 "Газрын самбар":"Venue dashboard",
 "Бүртгүүлэх хүсэлт илгээх":"Send registration request",
 "Бүртгүүлэх":"Register",
-"Бар, караоке, ресторан олъё":"Find a bar, karaoke or restaurant","Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.":"Type a name or pick a type below. Then call or book online.","🔍 Газрын нэр бичээрэй…":"🔍 Type a place name…","✨ Бүгд":"✨ All","Нэмэлт шүүлтүүр":"More filters","➕ Газраа нэмэх":"➕ Add your place","Захиалах →":"Book →","📞 Залгах":"📞 Call","Бусад газрууд":"Other places",
+"🌙 Бар, караоке, клуб олъё":"🌙 Find a bar, karaoke or club","☀️ Өдрийн хоолны газар олъё":"☀️ Find a place for lunch","Хоолны газар харах бол ☀️ товчийг дар.":"For restaurants, tap ☀️.","Бар, караоке харах бол 🌙 товчийг дар.":"For bars and karaoke, tap 🌙.","Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.":"Type a name or pick a type below. Then call or book online.","🔍 Газрын нэр бичээрэй…":"🔍 Type a place name…","✨ Бүгд":"✨ All","Нэмэлт шүүлтүүр":"More filters","➕ Газраа нэмэх":"➕ Add your place","Захиалах →":"Book →","📞 Залгах":"📞 Call","Бусад газрууд":"Other places","Жишээ зураг":"Sample photo",
 "UB Night удахгүй нээгдэнэ. Одоогоор бар, караоке, ресторан, лаунжаа үнэгүй бүртгүүлээрэй.":"UB Night is opening soon. For now, register your bar, karaoke, restaurant or lounge for free.",
 "Апп болгох":"Install app",
 "Хэсгүүд":"Sections",
