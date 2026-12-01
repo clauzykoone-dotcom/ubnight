@@ -71,8 +71,8 @@ button{cursor:pointer}
 @keyframes ubnSun{to{transform:rotate(360deg)}}
 @keyframes ubnCloud{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .brand .logo-ic g>path.n-only{animation:ubnStar 2.4s ease-in-out infinite}
-.brand .logo-ic g>circle:not([mask]){animation:ubnTwinkle 1.8s ease-in-out infinite}
-.brand .logo-ic g>circle:not([mask]):nth-of-type(3){animation-delay:.9s}
+.brand .logo-ic g>circle.n-only:not([mask]){animation:ubnTwinkle 1.8s ease-in-out infinite}
+.brand .logo-ic g>circle.n-only:not([mask]):nth-of-type(3){animation-delay:.9s}
 .brand .logo-ic .win{animation:ubnWin 3s steps(1) infinite}
 .brand .logo-ic .win:nth-of-type(2n){animation-delay:.7s;animation-duration:4.2s}
 .brand .logo-ic .win:nth-of-type(3n){animation-delay:1.6s;animation-duration:2.6s}
@@ -82,7 +82,18 @@ button{cursor:pointer}
 @keyframes ubnTwinkle{0%,100%{opacity:.9}50%{opacity:.15}}
 @keyframes ubnWin{0%,60%{opacity:1}61%,80%{opacity:.15}81%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.brand .logo-ic *{animation:none!important}}
-.brand .logo-ic{width:50px;height:50px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(219,39,119,.35))}
+.brand .logo-ic{width:52px;height:52px;flex:0 0 auto;overflow:visible;transform:perspective(180px) rotateY(-16deg) rotateX(8deg);transition:transform .4s;
+  filter:drop-shadow(1px 1px 0 #9D174D) drop-shadow(1px 1px 0 #831843) drop-shadow(1px 1px 0 #500724) drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.brand:hover .logo-ic{transform:perspective(180px) rotateY(0) rotateX(0)}
+/* шинэ жил: цас унах, малгай найгах */
+.brand .logo-ic .snow circle{animation:ubnSnow 4s linear infinite}
+.brand .logo-ic .snow circle:nth-child(2){animation-delay:-1.3s;animation-duration:5s}.brand .logo-ic .snow circle:nth-child(3){animation-delay:-2.6s}
+.brand .logo-ic .snow circle:nth-child(4){animation-delay:-.7s;animation-duration:3.4s}.brand .logo-ic .snow circle:nth-child(5){animation-delay:-3.1s;animation-duration:4.6s}.brand .logo-ic .snow circle:nth-child(6){animation-delay:-2s;animation-duration:5.4s}
+@keyframes ubnSnow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-4px,64px);opacity:.9}}
+.brand .logo-ic .hat{transform-origin:20% 90%!important;animation:ubnHat 3s ease-in-out infinite}
+@keyframes ubnHat{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.brand .neon b,.brand .neon{text-shadow:1px 1px 0 #BE185D,2px 2px 0 #9D174D,3px 3px 0 #831843,4px 4px 0 #500724,5px 7px 10px rgba(0,0,0,.45)}
+:root[data-theme="light"] .brand .neon,:root[data-theme="light"] .brand .neon b{text-shadow:1px 1px 0 #FDBA74,2px 2px 0 #FB923C,3px 3px 0 #EA580C,4px 4px 0 #9A3412,5px 7px 10px rgba(0,0,0,.25)}
 .brand .neon{display:inline-block;animation:neon 4.5s infinite;filter:drop-shadow(0 0 2px rgba(255,92,147,.9)) drop-shadow(0 0 8px rgba(255,46,136,.7)) drop-shadow(0 0 18px rgba(251,146,60,.45))}
 @keyframes neonDay{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.5}}
 :root[data-theme="light"] .brand .neon{animation-name:neonDay}
@@ -585,6 +596,10 @@ button{cursor:pointer}
       <stop offset="1" stop-color="#FDE68A"/>
     </linearGradient>
     <clipPath id="ubn-clip"><rect width="64" height="64" rx="16"/></clipPath>
+    <linearGradient id="ubn-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ubn-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="ubn-tree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#15803D"/></linearGradient>
+    <radialGradient id="ubn-ball" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#EF4444"/><stop offset="1" stop-color="#7F1D1D"/></radialGradient>
     <mask id="ubn-moon">
       <rect width="64" height="64" fill="#fff"/>
       <circle cx="47" cy="17" r="10" fill="#000"/>
@@ -599,11 +614,17 @@ button{cursor:pointer}
   <path class="n-only" d="M16 13.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fff"/>
   <circle class="n-only" cx="26" cy="10" r="1.3" fill="#fff" opacity=".8"/>
   <circle class="n-only" cx="54" cy="34" r="1.1" fill="#fff" opacity=".7"/>
-  <path class="skyline" d="M0 64V50h6v-6h5v10h4V40h7v14h3V46h5V30l4 4v20h3V42h6v12h4V45h5v-5h5v24z" fill="#1E0A3C" opacity=".88"/>
+  <path class="ny" d="M0 64V50h6v-6h5v10h4V40h7v14h3V46h5V30l4 4v20h3V42h6v12h4V45h5v-5h5v24z" fill="#fff"/>
+  <path class="skyline" transform="translate(0 1.6)" d="M0 64V50h6v-6h5v10h4V40h7v14h3V46h5V30l4 4v20h3V42h6v12h4V45h5v-5h5v24z" fill="#1E0A3C" opacity=".92"/>
+  <g class="ny tree"><path d="M51 33l-7 13h3.5l-5 8h17l-5-8h3.5z" fill="url(#ubn-tree)"/><rect x="49.8" y="54" width="2.4" height="3" fill="#7C2D12"/><path d="M51 28.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FDE047"/><circle cx="48.5" cy="44" r="1.3" fill="url(#ubn-ball)"/><circle cx="53.5" cy="49" r="1.3" fill="url(#ubn-ball)"/><circle cx="47.5" cy="51.5" r="1.1" fill="#FDE047"/><circle cx="52" cy="40.5" r="1" fill="#60A5FA"/></g>
+  <g class="ny snow" fill="#fff"><circle cx="8" cy="0" r="1.1"/><circle cx="22" cy="0" r=".9"/><circle cx="31" cy="0" r="1.2"/><circle cx="44" cy="0" r=".8"/><circle cx="58" cy="0" r="1"/><circle cx="15" cy="0" r=".7"/></g>
+  <rect width="64" height="64" fill="url(#ubn-gloss)"/><rect width="64" height="64" fill="url(#ubn-shade)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
   <rect class="n-only win" x="17" y="43" width="1.6" height="2" fill="#FDE047"/><rect class="n-only win" x="20" y="47" width="1.6" height="2" fill="#FDE047"/>
   <rect class="n-only win" x="33" y="37" width="1.6" height="2" fill="#FDE047"/><rect class="n-only win" x="33" y="42" width="1.6" height="2" fill="#FDE047"/>
   <rect class="n-only win" x="44" y="48" width="1.6" height="2" fill="#FDE047"/><rect class="n-only win" x="55" y="45" width="1.6" height="2" fill="#FDE047"/>
   </g>
+  <g class="ny hat"><path d="M3 15C4 6 12 1 22 3c5 1 7 5 7 9z" fill="#DC2626"/><path d="M3 15C4 6 12 1 22 3c-6 1-11 5-12 11z" fill="#991B1B" opacity=".45"/><rect x="1" y="11" width="29" height="6" rx="3" fill="#F8FAFC"/><circle cx="3" cy="15" r="3.3" fill="#F8FAFC"/></g>
 </svg><span><span class="neon">UB <b class="w-night">Night</b><b class="w-day" aria-hidden="true">Day</b></span></span></a>
     <button id="themeBtn" class="langbtn" type="button" aria-label="Өдөр, шөнийн горим" title="Өдөр / шөнө">☀️</button>
     <button id="langBtn" class="langbtn" type="button" lang="en">EN</button>
