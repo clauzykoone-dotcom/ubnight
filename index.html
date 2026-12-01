@@ -335,6 +335,10 @@ button{cursor:pointer}
 /* for venues */
 .own-hero{padding-block:32px 8px;display:grid;gap:10px}
 .soonban{display:none}
+.plhead{grid-column:1/-1;margin-top:18px}.plhead h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
+.card.pl .band{opacity:.75}.pill.plpill{background:var(--surface2);color:var(--muted);margin-left:6px}
+.plmore{grid-column:1/-1;justify-self:center}
+.plclaim{display:grid;gap:6px;margin:16px 0;padding:14px;border:1px dashed var(--line);border-radius:14px}.plclaim span{color:var(--muted);font-size:14px}
 .soon .nav,.soon #browse,.soon #mine,.soon #dash,.soon #ny{display:none!important}
 .soon .soonban{display:block;text-align:center;padding:48px 16px 8px}
 .soonban h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,76px);letter-spacing:-.03em;background:linear-gradient(90deg,#A78BFA,#F472B6,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -508,7 +512,7 @@ button{cursor:pointer}
 .ghost.warn{border-color:var(--accent);color:var(--accent)}
 .status{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
 .status.done{color:var(--muted)}
-.bk.past{opacity:.6}
+.bk.past>:not(.acts){opacity:.6}
 .bk-sub{margin:22px 0 2px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 /* venue dashboard */
@@ -1130,6 +1134,8 @@ function renderGrid(){
   $('#resultCount').textContent=list.length?(day&&S.type==='all'?`☀️ Өдрийн хоолтой ${list.length} газар`:`${list.length} газар олдлоо`):'Тохирох газар олдсонгүй';
   if(day&&S.type==='all')list.sort((a,b)=>openNow(b)-openNow(a));
   if(S.sort==='near'&&S.me){list.sort((a,b)=>distKm(a)-distKm(b));$('#resultCount').textContent=`📍 Танд ойр ${list.length} газар`}
+  const PL=placesFor(day);
+  if(!list.length&&PL.length){$('#grid').innerHTML=placesHtml(PL);return}
   if(!list.length){$('#grid').innerHTML=(S.favOnly&&!S.favs.length?'<div class="empty">Хадгалсан газар алга. Картын ♡ товчийг дарж хадгална.</div>':'<div class="empty">Энэ шүүлтүүрт тохирох газар алга. Өөр өдөр, дүүрэг сонгоод үзээрэй.</div>');return}
   $('#grid').innerHTML=list.map(v=>{
     const f=freeTonight(v,S.di),unit=UW[v.type];
@@ -1148,7 +1154,7 @@ function renderGrid(){
         <div class="meta">${v.district==='—'?'Байршил оруулаагүй':esc(v.district)+(isAimag(v.district)?'':' дүүрэг')} · ${hl(v.open)}–${hl(v.close)}${S.me?` · <span class="dist">📍 ${kmTxt(distKm(v))}</span>`:''}${openNow(v)?' · <span class="opennow">● Одоо нээлттэй</span>':''}${RSUM[v.id]?` · <span class="rvs">★ ${RSUM[v.id].avg} <span class="mono">(${RSUM[v.id].n})</span></span>`:''}</div>
         <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span>${day&&v.lunch?'<span class="free">Ширээ захиалах →</span>':`<span class="free ${cls}">${ftxt}</span>`}</div>
       </div></button></div>`;
-  }).join('');
+  }).join('')+placesHtml(PL);
 }
 function renderPromo(){
   const el=document.getElementById('promoRow');if(!el)return;
@@ -1256,7 +1262,7 @@ function renderSheet(){
 function renderDone(){
   const b=S.d.done,v=vById(b.vid),u=v.units.find(x=>x.id===b.uid);
   const pkg=b.pkg?PKG.find(p=>p.id===b.pkg):null;
-  const sv=(b.svc||[]).map(id=>SERVICES.find(s=>s.id===id).n);
+  const sv=(b.svc||[]).map(id=>SERVICES.find(s=>s.id===id)?.n).filter(Boolean);
   $('#sheet').innerHTML=`
     <div class="sheet-head"><div><h2 id="sheetTitle">Захиалга баталгаажлаа</h2><div class="meta">${esc(v.name)}</div></div><button class="x" data-close aria-label="Хаах">×</button></div>
     <div class="sheet-body"><div class="done">
@@ -1300,11 +1306,21 @@ function renderMine(){
   /* split by end time: upcoming first (soonest on top), finished ones below without a cancel button */
   const now=Date.now(),up=S.bookings.filter(b=>bkEnd(b)>now).sort((a,b)=>bkStart(a)-bkStart(b)),past=S.bookings.filter(b=>bkEnd(b)<=now).sort((a,b)=>bkStart(b)-bkStart(a));
   const card=b=>{const v=vById(b.vid),u=v.units.find(x=>x.id===b.uid),done=bkEnd(b)<=now;
-    const sv=(b.svc||[]).map(id=>SERVICES.find(s=>s.id===id).n);
+    const sv=(b.svc||[]).map(id=>SERVICES.find(s=>s.id===id)?.n).filter(Boolean);
     return `<div class="bk${done?' past':''}"><div class="when"><b>${hl(b.h)}</b><small>${dateLabel(b.date)}</small></div>
       <div><h3>${esc(v.name)}${b.ev?' · '+esc(b.ev):''}</h3><div class="meta">${esc(u.n)} · ${b.guests} хүн · ${hl(b.h)}–${hl(b.h+b.dur)}</div>${sv.length?`<div class="meta">+ ${sv.join(', ')}</div>`:''}<div class="meta mono">${b.code} ${b.total?'· баримжаа '+fmt(b.total):''} · газар дээр төлнө</div></div>
-      <div class="acts">${done?'<span class="status done">Өнгөрсөн</span>':`<span class="status">Баталгаажсан</span><button class="ghost ${S.cancelArm===b.code?'warn':''}" data-cancel="${b.code}">${S.cancelArm===b.code?'Дахин дарж цуцлах':'Цуцлах'}</button>`}</div></div>`};
+      <div class="acts">${done?`<span class="status done">Өнгөрсөн</span><button class="ghost" data-rebook="${b.code}" aria-label="${esc(v.name)} — дахин захиалах">Дахин захиалах</button>`:`<span class="status">Баталгаажсан</span><button class="ghost ${S.cancelArm===b.code?'warn':''}" data-cancel="${b.code}">${S.cancelArm===b.code?'Дахин дарж цуцлах':'Цуцлах'}</button>`}</div></div>`};
   el.innerHTML=(up.length?up.map(card).join(''):'<div class="empty">Ирэх захиалга алга.</div>')+(past.length?`<h3 class="bk-sub">Өнгөрсөн захиалга</h3>${past.map(card).join('')}`:'');
+}
+/* repeat a past booking: same venue, table/room, guests, length, extras and contact; the day and hour are picked again */
+function rebook(code){
+  const b=S.bookings.find(x=>x.code===code),v=b&&vById(b.vid);if(!v)return;
+  openSheet(v.id,null,b.ev,b.guests);const d=S.d,u=v.units.find(x=>x.id===b.uid);
+  if(u){d.uid=u.id;d.guests=Math.min(b.guests,u.cap)}
+  if(b.dur)d.dur=b.dur;
+  (b.svc||[]).forEach(id=>{if(svcFor(v).some(s=>s.id===id))d.svc[id]=true});
+  d.name=b.name||'';d.phone=b.phone||'';
+  renderSheet();$('#sheet').querySelector('[data-close]')?.focus();
 }
 /* booking start/end as timestamps; h can pass 24 (after midnight), Date rolls it into the next day */
 const bkStart=b=>{const [y,m,d]=b.date.split('-').map(Number);return new Date(y,m-1,d,b.h).getTime()};
@@ -1323,7 +1339,7 @@ S.mtype='all';
 function renderDash(){renderAdmin();
   const types=['all',...new Set(V.map(v=>v.type))];
   $('#mtypes').innerHTML=types.map(t=>`<button class="chip" data-mtype="${t}" aria-pressed="${S.mtype===t}">${t==='all'?'Бүгд':(PINIC[t]||'')+' '+esc(TN[t]||t)}</button>`).join('');
-  drawPins(V.filter(v=>S.mtype==='all'||v.type===S.mtype));setTimeout(()=>MAP&&MAP.invalidateSize(),60)}
+  drawPins(V.filter(v=>S.mtype==='all'||v.type===S.mtype));drawPlacePins();setTimeout(()=>MAP&&MAP.invalidateSize(),60)}
 document.addEventListener('click',e=>{if(!e.target.closest('#mapMe'))return;const go=()=>{MAPFIT=false;renderDash()};if(S.me)go();else locateMe(go)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtype]');if(!b)return;S.mtype=b.dataset.mtype;MAPFIT=false;renderDash()});
 
@@ -1393,6 +1409,7 @@ document.addEventListener('click',e=>{
   if(ds.nyday){openSheet(ds.nyv,ds.nyday,'Шинэ жилийн үдэшлэг',S.nyG);return}
   if(ds.pk){S.pk=ds.pk;document.querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));renderPromo();return}
   if(ds.open){openSheet(ds.open);return}
+  if(ds.rebook){rebook(ds.rebook);return}
   if(ds.cancel){if(S.cancelArm===ds.cancel){S.bookings=S.bookings.filter(b=>b.code!==ds.cancel);S.cancelArm=null;save()}else S.cancelArm=ds.cancel;renderMine();updateCount();return}
   if(!S.d)return;
   const d=S.d,v=vById(d.vid);
@@ -1648,6 +1665,37 @@ function upsertReal(d){if(!d||!d.id)return;
 function loadRealVenues(){if(!REVIEWS_URL)return;fetch(REVIEWS_URL+'?venues=1').then(r=>r.json()).then(j=>{
   (j&&j.venues||[]).forEach(upsertReal);render();menuFromHash()}).catch(()=>{})}
 loadRealVenues();
+/* ---------- Баталгаажаагүй газрууд: OpenStreetMap (© OSM contributors, ODbL) + олон нийтийн утас. Цэс, захиалгагүй; эзэн нь бүртгүүлж баталгаажуулна. ---------- */
+var PLACES=[],PLIM=48,PLLAYER=null;
+function nrm(x){return String(x||'').toLowerCase().replace(/[^0-9a-zа-яөүё]/g,'')}
+function placesFor(day){if(!PLACES||!PLACES.length||S.favOnly||S.openOnly||S.freeOnly||S.bdayOnly||S.dealOnly)return [];
+  const q=S.q.trim().toLowerCase(),reg=new Set(V.filter(v=>v.real).map(v=>nrm(v.name)));
+  return PLACES.filter(p=>(S.type==='all'?(!day||p.t==='restaurant'):p.t===S.type)&&(S.district==='all'||p.d===S.district)&&(!q||(p.n+' '+(TN[p.t]||'')+' '+p.a).toLowerCase().includes(q))&&!reg.has(nrm(p.n))).sort((a,b)=>(!!b.p-!!a.p)||(b.t!=='restaurant')-(a.t!=='restaurant'))}
+function gmUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.la?p.n+' '+p.la+','+p.lo:p.n+', Улаанбаатар')}
+function placesHtml(L){if(!L||!L.length)return '';
+  const cards=L.slice(0,PLIM).map(p=>{let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))%360;
+    return `<div class="cw"><button class="card pl" data-place="${esc(p.i)}" style="--h:${h}"><div class="band"><span class="glyph">${esc(p.n[0])}</span><span><span class="pill">${esc(TN[p.t]||'')}</span><span class="pill plpill">Баталгаажаагүй</span></span></div>
+      <div class="body"><h3>${esc(p.n)}</h3><div class="meta">${p.d==='—'?'':esc(p.d)+' дүүрэг'}${p.a?(p.d==='—'?'':' · ')+esc(p.a):''}</div>
+      <div class="row"><span class="price"><small>${p.p?'📞 '+esc(p.p):'Утас оруулаагүй'}</small></span><span class="free">Дэлгэрэнгүй →</span></div></div></button></div>`}).join('');
+  return `<div class="plhead"><h3>Бусад газрууд · ${L.length}</h3><p class="hint">UB Night-д хараахан бүртгүүлээгүй газрууд. Сул ширээ, цэс, онлайн захиалга байхгүй, утсаар нь залгаж захиална. Мэдээлэл: © OpenStreetMap оролцогчид.</p></div>${cards}${L.length>PLIM?`<button class="ghost plmore" data-plmore>Цааш үзэх (${L.length-PLIM})</button>`:''}`}
+function openPlace(id){const p=PLACES.find(x=>x.i===id),el=$('#mview');if(!p||!el)return;
+  el.innerHTML=`<div class="mw"><div class="mh"><div><div class="mcat">${esc(TN[p.t]||'')}${p.d!=='—'?' · '+esc(p.d)+' дүүрэг':''}</div><h2 id="mvTitle">${esc(p.n)}</h2></div><button class="x" data-mclose aria-label="Хаах">×</button></div>
+    <p class="hint">Энэ газар UB Night-д хараахан бүртгүүлээгүй тул сул ширээ, цэс, онлайн захиалга байхгүй. Утсаар нь залгаж захиална уу.</p>
+    ${p.a?`<div class="mrow"><span>📍 Хаяг</span><b>${esc(p.a)}</b></div>`:''}${p.h?`<div class="mrow"><span>🕒 Цаг</span><b>${esc(p.h)}</b></div>`:''}
+    <div class="mact">${p.p?`<a class="cta" href="tel:${esc(p.p)}">📞 ${esc(p.p)} залгах</a>`:''}<a class="ghost" href="${gmUrl(p)}" target="_blank" rel="noopener">🗺️ Google Maps-д харах ↗</a></div>
+    <div class="plclaim"><b>Энэ таны газар уу?</b><span>Үнэгүй бүртгүүлбэл зураг, цэс, сул ширээ, онлайн захиалга нээгдэнэ.</span><button class="cta" data-claim="${esc(p.i)}">Газраа баталгаажуулах</button></div>
+    <div class="hint">Мэдээлэл: © OpenStreetMap оролцогчид. Буруу байвал бидэнд мэдэгдээрэй.</div></div>`;
+  el.hidden=false;document.body.style.overflow='hidden';el.querySelector('[data-mclose]')?.focus()}
+function drawPlacePins(){if(!MAP||!window.L)return;if(PLLAYER)PLLAYER.clearLayers();else PLLAYER=L.layerGroup().addTo(MAP);
+  PLACES.filter(p=>p.la&&(S.mtype==='all'||p.t===S.mtype)).forEach(p=>{
+    L.circleMarker([p.la,p.lo],{radius:5,weight:1,color:'#fff',fillColor:'#8B7FB8',fillOpacity:.85}).addTo(PLLAYER)
+     .bindPopup(`<div class="mpop"><b>${esc(p.n)}</b><small>${esc(TN[p.t]||'')} · Баталгаажаагүй</small><div class="row">${p.p?`<a class="bk" href="tel:${esc(p.p)}">📞 Залгах</a>`:''}<button class="dr" data-place="${esc(p.i)}">Дэлгэрэнгүй</button></div></div>`)})}
+document.addEventListener('click',e=>{
+  const pb=e.target.closest('[data-place]');if(pb){MAP&&MAP.closePopup();openPlace(pb.dataset.place);return}
+  if(e.target.closest('[data-plmore]')){PLIM+=48;renderGrid();return}
+  const cb=e.target.closest('[data-claim]');if(cb){const p=PLACES.find(x=>x.i===cb.dataset.claim);closeMenu();S.view='own';render();window.scrollTo(0,0);
+    if(p){const n=$('#jName'),t=$('#jType');if(n)n.value=p.n;if(t&&TN[p.t])t.value=TN[p.t];const ph=$('#jPhone');if(ph&&p.p&&!ph.value)ph.value=p.p;n&&n.scrollIntoView({block:'center'})}}});
+fetch('places.json').then(r=>r.json()).then(a=>{PLACES=Array.isArray(a)?a:[];if(S.view==='browse')renderGrid();if(S.view==='dash')drawPlacePins()}).catch(()=>{});
 menuFromHash();
 {const m=location.hash.match(/^#v=([\w-]+)/);if(m&&vById(m[1]))openSheet(m[1])}
 /* ---------- big map of all venues (Leaflet + OpenStreetMap; directions open in Google Maps) ----------
@@ -1993,7 +2041,7 @@ window.UBN_EN = {
 "Эхлэх цагаа сонгоно уу.":"Choose a start time.",
 "Одоохондоо захиалга алга. «Газрууд» хэсгээс бар, караоке, танхим сонгоод захиалаарай":"No bookings yet. Pick a bar, karaoke or hall under «Venues»",
 "Энэ төхөөрөмж дээр хийсэн захиалгууд. Газар дээр очихдоо кодоо хэлнэ":"Bookings made on this device. Say your code at the venue",
-"Баталгаажсан":"Confirmed","Өнгөрсөн":"Past","Өнгөрсөн захиалга":"Past bookings","Ирэх захиалга алга":"No upcoming bookings","Дахин дарж цуцлах":"Tap again to cancel","Цуцлах":"Cancel","баримжаа":"approx.",
+"Баталгаажсан":"Confirmed","Өнгөрсөн":"Past","Өнгөрсөн захиалга":"Past bookings","Дахин захиалах":"Book again","Ирэх захиалга алга":"No upcoming bookings","Дахин дарж цуцлах":"Tap again to cancel","Цуцлах":"Cancel","баримжаа":"approx.",
 "хадгалснаас хасах":"remove from saved","хадгалах":"save","Хадгалсан газар алга. Картын":"No saved venues. Tap the card's","товчийг дарж хадгална":"button to save",
 "Энэ газрыг хуваалцах":"Share this venue","Холбоос хуулагдлаа":"Link copied","Хуваалцах":"Share",
 "Үйлчлүүлэгчийн үнэлгээ":"Customer reviews","Үнэлгээ үлдээх":"Leave a review","Таны нэр":"Your name","Сэтгэгдэл (заавал биш)":"Comment (optional)","Сэтгэгдэл":"Comment","Илгээх":"Send","Илгээж байна…":"Sending…","Од":"Stars","од":"stars","үнэлгээ":"reviews",
