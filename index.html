@@ -716,7 +716,7 @@ button{cursor:pointer}
       <label class="check"><input type="checkbox" id="favOnly"> ♥ Хадгалсан</label>
     </div>
     <p class="hint result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true"></p>
-    <p class="grid-note">🧪 Туршилтын хувилбар: доорх газар, үнэ, сул цаг нь жишээ. Жинхэнэ газрууд бүртгүүлэх тусам нэмэгдэнэ. <a href="#" data-view="own">Газраа үнэгүй бүртгүүлэх →</a></p>
+    <p class="grid-note" hidden>🧪 Туршилтын хувилбар: доорх газар, үнэ, сул цаг нь жишээ. Жинхэнэ газрууд бүртгүүлэх тусам нэмэгдэнэ. <a href="#" data-view="own">Газраа үнэгүй бүртгүүлэх →</a></p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -988,6 +988,8 @@ const V=[
   {id:'suld',name:'Сүлд хүлээн авалт',type:'hall',district:'Сүхбаатар',hue:160,rating:4.3,reviews:62,open:11,close:24,tagline:'Төрсөн өдөр, төгсөлт · хотын төвд',
    units:[{id:'a',n:'Үндсэн танхим',cap:80,count:1,price:600000},{id:'b',n:'Жижиг танхим',cap:35,count:1,price:250000}]}
 ];
+/* 2026-12-02: жишээ (зохиомол) газруудыг нуув — зөвхөн бүртгүүлсэн (real) газар + places.json. Буцаахдаа DEMO=true. */
+var DEMO=false;if(!DEMO)V.splice(0,V.length);
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1164,7 +1166,7 @@ function renderPromo(){
 function renderDate(){const el=document.getElementById('dateRow');if(!el)return;const list=V.filter(v=>v.date);$('#dateSec').hidden=!list.length;
   el.innerHTML=list.map(v=>`<button class="pcard" data-open="${v.id}" style="--h:${v.hue}" data-ic="💕"><span class="k date">💕 Болзоонд</span><span class="t">${esc(typeof v.date==='string'?v.date:v.tagline)}</span><b>${esc(v.name)}</b><small>${TN[v.type]}${v.district==='—'?'':' · '+esc(v.district)}</small></button>`).join('')}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-godate]'))return;const c=$('#dateOnly');if(S.view!=='browse'){S.view='browse';render()}$('#dateSec')?.scrollIntoView({behavior:'smooth',block:'start'})});
-function renderBrowse(){renderPromo();renderDate();if(typeof renderFriends==='function')renderFriends();const hv=document.getElementById('hsVenues');if(hv)hv.textContent=V.length;renderDays($('#days'),S.di,'data-day');renderGrid()}
+function renderBrowse(){renderPromo();renderDate();if(typeof renderFriends==='function')renderFriends();const hv=document.getElementById('hsVenues');if(hv)hv.textContent=V.length+(PLACES?PLACES.length:0);renderDays($('#days'),S.di,'data-day');renderGrid()}
 
 /* ---------- booking sheet ---------- */
 function openSheet(vid,ds,ev,guests){
@@ -1302,9 +1304,10 @@ function submit(){
 /* ---------- my bookings ---------- */
 function renderMine(){
   const el=$('#mineList');
-  if(!S.bookings.length){el.innerHTML='<div class="empty">Одоохондоо захиалга алга. «Газрууд» хэсгээс бар, караоке, танхим сонгоод захиалаарай.</div>';return}
+  const BK=S.bookings.filter(b=>{const v=vById(b.vid);return v&&v.units.find(x=>x.id===b.uid)});
+  if(!BK.length){el.innerHTML='<div class="empty">Одоохондоо захиалга алга. «Газрууд» хэсгээс бар, караоке, танхим сонгоод захиалаарай.</div>';return}
   /* split by end time: upcoming first (soonest on top), finished ones below without a cancel button */
-  const now=Date.now(),up=S.bookings.filter(b=>bkEnd(b)>now).sort((a,b)=>bkStart(a)-bkStart(b)),past=S.bookings.filter(b=>bkEnd(b)<=now).sort((a,b)=>bkStart(b)-bkStart(a));
+  const now=Date.now(),up=BK.filter(b=>bkEnd(b)>now).sort((a,b)=>bkStart(a)-bkStart(b)),past=BK.filter(b=>bkEnd(b)<=now).sort((a,b)=>bkStart(b)-bkStart(a));
   const card=b=>{const v=vById(b.vid),u=v.units.find(x=>x.id===b.uid),done=bkEnd(b)<=now;
     const sv=(b.svc||[]).map(id=>SERVICES.find(s=>s.id===id)?.n).filter(Boolean);
     return `<div class="bk${done?' past':''}"><div class="when"><b>${hl(b.h)}</b><small>${dateLabel(b.date)}</small></div>
@@ -1695,7 +1698,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-plmore]')){PLIM+=48;renderGrid();return}
   const cb=e.target.closest('[data-claim]');if(cb){const p=PLACES.find(x=>x.i===cb.dataset.claim);closeMenu();S.view='own';render();window.scrollTo(0,0);
     if(p){const n=$('#jName'),t=$('#jType');if(n)n.value=p.n;if(t&&TN[p.t])t.value=TN[p.t];const ph=$('#jPhone');if(ph&&p.p&&!ph.value)ph.value=p.p;n&&n.scrollIntoView({block:'center'})}}});
-fetch('places.json').then(r=>r.json()).then(a=>{PLACES=Array.isArray(a)?a:[];if(S.view==='browse')renderGrid();if(S.view==='dash')drawPlacePins()}).catch(()=>{});
+fetch('places.json').then(r=>r.json()).then(a=>{PLACES=Array.isArray(a)?a:[];if(S.view==='browse')renderBrowse();if(S.view==='dash')drawPlacePins()}).catch(()=>{});
 menuFromHash();
 {const m=location.hash.match(/^#v=([\w-]+)/);if(m&&vById(m[1]))openSheet(m[1])}
 /* ---------- big map of all venues (Leaflet + OpenStreetMap; directions open in Google Maps) ----------
