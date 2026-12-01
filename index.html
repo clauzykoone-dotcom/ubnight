@@ -335,6 +335,19 @@ button{cursor:pointer}
 /* for venues */
 .own-hero{padding-block:32px 8px;display:grid;gap:10px}
 .soonban{display:none}
+/* 2026-12-02 хялбар нүүр: хайлт дээр, бусдыг нууна */
+#browse>.hero,#browse>.nyb,#browse>.promo-sec,#days{display:none!important}
+.stop{display:grid;gap:12px;padding:22px 0 6px}
+.stop h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;line-height:1.1}
+.stop .ssub{margin:0;color:var(--muted);font-size:16px}
+.field.sq{width:100%;font-size:19px;padding:16px 18px;border-radius:16px;border:2px solid var(--accent)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchips button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 16px;font-size:16px;font-weight:700}
+.tchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.srow .field{font-size:15px;padding:11px 12px}
+.more summary{cursor:pointer;color:var(--muted);font-weight:600;padding:4px 0}
+.morein{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px}
+.card .go{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:9px 14px;font-size:15px}
 .plhead{grid-column:1/-1;margin-top:18px}.plhead h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
 .card.pl .band{opacity:.75}.pill.plpill{background:var(--surface2);color:var(--muted);margin-left:6px}
 .plmore{grid-column:1/-1;justify-self:center}
@@ -589,9 +602,9 @@ button{cursor:pointer}
     <button id="langBtn" class="langbtn" type="button" lang="en">EN</button>
     <nav class="nav" aria-label="Хэсгүүд">
       <button data-view="browse" aria-current="true">Газрууд</button>
-      <button data-view="mine">Миний захиалга<span class="count" id="mineCount"></span></button>
       <button data-view="dash">🗺️ Газрын зураг</button>
-      <button data-view="own">Бүртгүүлэх</button>
+      <button data-view="mine">Миний захиалга<span class="count" id="mineCount"></span></button>
+      <button data-view="own">➕ Газраа нэмэх</button>
       <button id="installBtn" class="install" type="button">📲 Апп болгох</button>
     </nav>
   </div>
@@ -599,6 +612,31 @@ button{cursor:pointer}
 
 <main>
   <section id="browse" class="wrap">
+    <div class="stop">
+      <!-- ТҮР: хэрэглэгчийн хүсэлтээр (2026-11-25), дараа нь хасна --><div class="sergelen" style="font-weight:800;font-size:18px;margin:0 0 10px;color:var(--accent)">Сэргэлэн ❤️</div>
+      <h1>Бар, караоке, ресторан олъё</h1>
+      <p class="ssub">Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.</p>
+      <input id="q" class="field sq" type="search" placeholder="🔍 Газрын нэр бичээрэй…" aria-label="Хайх">
+      <div class="tchips" role="group" aria-label="Төрөл"><button data-type="all" aria-pressed="true">✨ Бүгд</button><button data-type="bar" aria-pressed="false">🍸 Bar</button><button data-type="beer" aria-pressed="false">🍺 Beer house</button><button data-type="karaoke" aria-pressed="false">🎤 Karaoke</button><button data-type="restaurant" aria-pressed="false">🍽️ Restaurant</button><button data-type="club" aria-pressed="false">🪩 Night club</button><button data-type="lounge" aria-pressed="false">🛋️ Lounge</button><button data-type="cocktail" aria-pressed="false">🍹 Cocktail bar</button><button data-type="fun" aria-pressed="false">🎳 Sport Lounge bar</button><button data-type="strip" aria-pressed="false">💃 Strip club</button><button data-type="hall" aria-pressed="false">🎉 Event hall</button></div>
+      <div class="srow">
+      <select id="district" class="field" aria-label="Дүүрэг, аймаг">
+        <option value="all">Бүх дүүрэг, аймаг</option>
+        <optgroup label="Улаанбаатар"><option>Сүхбаатар</option><option>Чингэлтэй</option><option>Хан-Уул</option><option>Баянзүрх</option><option>Баянгол</option><option>Сонгинохайрхан</option><option>Налайх</option><option>Багануур</option><option>Багахангай</option></optgroup><optgroup label="21 аймаг"><option value="Архангай аймаг">Архангай (Цэцэрлэг)</option><option value="Баян-Өлгий аймаг">Баян-Өлгий (Өлгий)</option><option value="Баянхонгор аймаг">Баянхонгор (Баянхонгор)</option><option value="Булган аймаг">Булган (Булган)</option><option value="Говь-Алтай аймаг">Говь-Алтай (Алтай)</option><option value="Говьсүмбэр аймаг">Говьсүмбэр (Чойр)</option><option value="Дархан-Уул аймаг">Дархан-Уул (Дархан)</option><option value="Дорноговь аймаг">Дорноговь (Сайншанд)</option><option value="Дорнод аймаг">Дорнод (Чойбалсан)</option><option value="Дундговь аймаг">Дундговь (Мандалговь)</option><option value="Завхан аймаг">Завхан (Улиастай)</option><option value="Орхон аймаг">Орхон (Эрдэнэт)</option><option value="Өвөрхангай аймаг">Өвөрхангай (Арвайхээр)</option><option value="Өмнөговь аймаг">Өмнөговь (Даланзадгад)</option><option value="Сүхбаатар аймаг">Сүхбаатар (Баруун-Урт)</option><option value="Сэлэнгэ аймаг">Сэлэнгэ (Сүхбаатар)</option><option value="Төв аймаг">Төв (Зуунмод)</option><option value="Увс аймаг">Увс (Улаангом)</option><option value="Ховд аймаг">Ховд (Ховд)</option><option value="Хөвсгөл аймаг">Хөвсгөл (Мөрөн)</option><option value="Хэнтий аймаг">Хэнтий (Чингис)</option></optgroup>
+      </select>
+      <button type="button" class="chip nearbtn" id="nearBtn" aria-pressed="false">📍 Надад ойр</button>
+      </div>
+      <details class="more"><summary>Нэмэлт шүүлтүүр</summary><div class="morein">
+      <select id="sort" class="field" aria-label="Эрэмбэлэх">
+        <option value="rec">Санал болгох</option><option value="near">📍 Надад ойр нь эхэнд</option><option value="free">Сул ихтэй нь эхэнд</option><option value="price">Үнэ хямд</option>
+      </select>
+      <label class="check"><input type="checkbox" id="openOnly"> 🟢 Одоо нээлттэй</label>
+      <label class="check"><input type="checkbox" id="freeOnly"> Оройн цагт сул байгааг л</label>
+      <label class="check"><input type="checkbox" id="dateOnly"> 💕 Болзоонд тохиромжтой</label>
+      <label class="check"><input type="checkbox" id="bdayOnly"> 🎂 Төрсөн өдрийн бэлэгтэй</label>
+      <label class="check"><input type="checkbox" id="dealOnly"> 🏷️ Урамшуулалтай</label>
+      <label class="check"><input type="checkbox" id="favOnly"> ♥ Хадгалсан</label>
+      </div></details>
+    </div>
     <div class="hero">
       <div class="hvis only-night" id="hvis">
         <!-- Unsplash License photos: Y5PXVs1LpY4 (club), ql98Uga1IvA (karaoke), yLUvnCFI500 (bar) -->
@@ -630,7 +668,6 @@ button{cursor:pointer}
           <button type="button" data-hd="mongol" aria-pressed="false">🥟 Mongolian food</button>
         </div>
       </div>
-      <!-- ТҮР: хэрэглэгчийн хүсэлтээр (2026-11-25), дараа нь хасна --><div class="sergelen" style="font-weight:800;font-size:18px;margin:0 0 10px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)">Сэргэлэн ❤️</div>
       <span class="tag only-night"><i></i>🔥 Өнөө орой сул байгаа газрууд</span><span class="tag only-day"><i></i>🍱 Өнөөдрийн үдийн цай</span>
       <h1 class="only-night"><span data-en="Where are we">Өнөө орой</span> <em data-en="going">хаана</em> <span data-en="tonight?">цугларах вэ?</span></h1><h1 class="only-day"><span data-en="What's for">Өнөөдөр үдэд</span> <em data-en="lunch">юу</em> <span data-en="today?">идэх вэ?</span></h1>
       <p class="only-night">Бар, клуб, караоке, лаунж, эвент заал — <b>сул ширээ, өрөөгөө шууд хараад үнэгүй захиал.</b> Залгаж асуух, дараалал хүлээх хэрэггүй. Бялуу, DJ, буцах жолоочоо хүртэл нэг дор.</p>
@@ -685,7 +722,7 @@ button{cursor:pointer}
       <div class="frow" id="friendsRow"></div>
     </section>
     <div class="days" id="days" role="group" aria-label="Өдөр"></div>
-    <div class="filters">
+    <div class="filters" hidden>
       <div class="seg" role="group" aria-label="Төрөл">
         <button data-type="all" aria-pressed="true">Бүгд</button>
         <button data-type="karaoke" aria-pressed="false">Караоке</button>
@@ -699,21 +736,6 @@ button{cursor:pointer}
         <button data-type="strip" aria-pressed="false">Стрип клаб</button>
         <button data-type="hall" aria-pressed="false">Эвент заал</button>
       </div>
-      <select id="district" class="field" aria-label="Дүүрэг, аймаг">
-        <option value="all">Бүх дүүрэг, аймаг</option>
-        <optgroup label="Улаанбаатар"><option>Сүхбаатар</option><option>Чингэлтэй</option><option>Хан-Уул</option><option>Баянзүрх</option><option>Баянгол</option><option>Сонгинохайрхан</option><option>Налайх</option><option>Багануур</option><option>Багахангай</option></optgroup><optgroup label="21 аймаг"><option value="Архангай аймаг">Архангай (Цэцэрлэг)</option><option value="Баян-Өлгий аймаг">Баян-Өлгий (Өлгий)</option><option value="Баянхонгор аймаг">Баянхонгор (Баянхонгор)</option><option value="Булган аймаг">Булган (Булган)</option><option value="Говь-Алтай аймаг">Говь-Алтай (Алтай)</option><option value="Говьсүмбэр аймаг">Говьсүмбэр (Чойр)</option><option value="Дархан-Уул аймаг">Дархан-Уул (Дархан)</option><option value="Дорноговь аймаг">Дорноговь (Сайншанд)</option><option value="Дорнод аймаг">Дорнод (Чойбалсан)</option><option value="Дундговь аймаг">Дундговь (Мандалговь)</option><option value="Завхан аймаг">Завхан (Улиастай)</option><option value="Орхон аймаг">Орхон (Эрдэнэт)</option><option value="Өвөрхангай аймаг">Өвөрхангай (Арвайхээр)</option><option value="Өмнөговь аймаг">Өмнөговь (Даланзадгад)</option><option value="Сүхбаатар аймаг">Сүхбаатар (Баруун-Урт)</option><option value="Сэлэнгэ аймаг">Сэлэнгэ (Сүхбаатар)</option><option value="Төв аймаг">Төв (Зуунмод)</option><option value="Увс аймаг">Увс (Улаангом)</option><option value="Ховд аймаг">Ховд (Ховд)</option><option value="Хөвсгөл аймаг">Хөвсгөл (Мөрөн)</option><option value="Хэнтий аймаг">Хэнтий (Чингис)</option></optgroup>
-      </select>
-      <input id="q" class="field" type="search" placeholder="Нэр, DJ, кальян, VIP… хайх" aria-label="Хайх">
-      <select id="sort" class="field" aria-label="Эрэмбэлэх">
-        <option value="rec">Санал болгох</option><option value="near">📍 Надад ойр нь эхэнд</option><option value="free">Сул ихтэй нь эхэнд</option><option value="price">Үнэ хямд</option>
-      </select>
-      <button type="button" class="chip nearbtn" id="nearBtn" aria-pressed="false">📍 Надад ойр</button>
-      <label class="check"><input type="checkbox" id="openOnly"> 🟢 Одоо нээлттэй</label>
-      <label class="check"><input type="checkbox" id="freeOnly"> Оройн цагт сул байгааг л</label>
-      <label class="check"><input type="checkbox" id="dateOnly"> 💕 Болзоонд тохиромжтой</label>
-      <label class="check"><input type="checkbox" id="bdayOnly"> 🎂 Төрсөн өдрийн бэлэгтэй</label>
-      <label class="check"><input type="checkbox" id="dealOnly"> 🏷️ Урамшуулалтай</label>
-      <label class="check"><input type="checkbox" id="favOnly"> ♥ Хадгалсан</label>
     </div>
     <p class="hint result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="grid-note" hidden>🧪 Туршилтын хувилбар: доорх газар, үнэ, сул цаг нь жишээ. Жинхэнэ газрууд бүртгүүлэх тусам нэмэгдэнэ. <a href="#" data-view="own">Газраа үнэгүй бүртгүүлэх →</a></p>
@@ -1128,7 +1150,7 @@ function lunchNow(){const el=document.getElementById('lunchNow');if(!el)return;c
   const hs=document.getElementById('hsLunch');if(hs)hs.textContent=L.length;
   el.textContent=h>=11&&h<15?`⏰ Үдийн цайны цаг · одоо ${open} газар нээлттэй`:h<11?`⏰ Үдийн цай 11:00-оос · ${L.length} газар ширээ хүлээж байна`:`🌇 Өнөөдрийн үдийн цай дууслаа · маргааш 11:00-оос`}
 function renderGrid(){
-  const q=S.q.trim().toLowerCase(),day=isDay();lunchNow();
+  const q=S.q.trim().toLowerCase(),day=false;lunchNow();
   const list=V.filter(v=>(S.type==='all'?(!day||v.lunch):v.type===S.type)&&(S.district==='all'||v.district===S.district)&&(!q||(v.name+' '+v.tagline+' '+(TN[v.type]||'')).toLowerCase().includes(q))&&(!day||!LQ||new RegExp(LQ,'i').test(v.name+' '+v.tagline+' '+(v.lunch||'')))&&(!S.openOnly||openNow(v))&&(!S.freeOnly||freeTonight(v,S.di)>0)&&(!S.favOnly||S.favs.includes(v.id))&&(!S.bdayOnly||pr0(v).bday)&&(!S.dateOnly||v.date)&&(!S.dealOnly||pr0(v).deal));
   const pr=v=>v.type==='hall'?PKG[0].p:minPrice(v)||0;
   if(S.sort==='free')list.sort((a,b)=>freeTonight(b,S.di)-freeTonight(a,S.di));
@@ -1137,6 +1159,7 @@ function renderGrid(){
   if(day&&S.type==='all')list.sort((a,b)=>openNow(b)-openNow(a));
   if(S.sort==='near'&&S.me){list.sort((a,b)=>distKm(a)-distKm(b));$('#resultCount').textContent=`📍 Танд ойр ${list.length} газар`}
   const PL=placesFor(day);
+  {const T=list.length+PL.length;if(!(S.sort==='near'&&S.me))$('#resultCount').textContent=T?T+' газар олдлоо':'Тохирох газар олдсонгүй'}
   if(!list.length&&PL.length){$('#grid').innerHTML=placesHtml(PL);return}
   if(!list.length){$('#grid').innerHTML=(S.favOnly&&!S.favs.length?'<div class="empty">Хадгалсан газар алга. Картын ♡ товчийг дарж хадгална.</div>':'<div class="empty">Энэ шүүлтүүрт тохирох газар алга. Өөр өдөр, дүүрэг сонгоод үзээрэй.</div>');return}
   $('#grid').innerHTML=list.map(v=>{
@@ -1154,7 +1177,7 @@ function renderGrid(){
         ${badgesOf(v)}
         ${day&&v.lunch?`<span class="lunch">🍱 ${esc(v.lunch)}</span>`:''}
         <div class="meta">${v.district==='—'?'Байршил оруулаагүй':esc(v.district)+(isAimag(v.district)?'':' дүүрэг')} · ${hl(v.open)}–${hl(v.close)}${S.me?` · <span class="dist">📍 ${kmTxt(distKm(v))}</span>`:''}${openNow(v)?' · <span class="opennow">● Одоо нээлттэй</span>':''}${RSUM[v.id]?` · <span class="rvs">★ ${RSUM[v.id].avg} <span class="mono">(${RSUM[v.id].n})</span></span>`:''}</div>
-        <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span>${day&&v.lunch?'<span class="free">Ширээ захиалах →</span>':`<span class="free ${cls}">${ftxt}</span>`}</div>
+        <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span><span class="go">Захиалах →</span></div>
       </div></button></div>`;
   }).join('')+placesHtml(PL);
 }
@@ -1679,7 +1702,7 @@ function placesHtml(L){if(!L||!L.length)return '';
   const cards=L.slice(0,PLIM).map(p=>{let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))%360;
     return `<div class="cw"><button class="card pl" data-place="${esc(p.i)}" style="--h:${h}"><div class="band"><span class="glyph">${esc(p.n[0])}</span><span><span class="pill">${esc(TN[p.t]||'')}</span><span class="pill plpill">Баталгаажаагүй</span></span></div>
       <div class="body"><h3>${esc(p.n)}</h3><div class="meta">${p.d==='—'?'':esc(p.d)+' дүүрэг'}${p.a?(p.d==='—'?'':' · ')+esc(p.a):''}</div>
-      <div class="row"><span class="price"><small>${p.p?'📞 '+esc(p.p):'Утас оруулаагүй'}</small></span><span class="free">Дэлгэрэнгүй →</span></div></div></button></div>`}).join('');
+      <div class="row"><span class="price"><small>${p.p?'📞 '+esc(p.p):'Утас оруулаагүй'}</small></span><span class="go">${p.p?'📞 Залгах':'Дэлгэрэнгүй →'}</span></div></div></button></div>`}).join('');
   return `<div class="plhead"><h3>Бусад газрууд · ${L.length}</h3><p class="hint">UB Night-д хараахан бүртгүүлээгүй газрууд. Сул ширээ, цэс, онлайн захиалга байхгүй, утсаар нь залгаж захиална. Мэдээлэл: © OpenStreetMap оролцогчид.</p></div>${cards}${L.length>PLIM?`<button class="ghost plmore" data-plmore>Цааш үзэх (${L.length-PLIM})</button>`:''}`}
 function openPlace(id){const p=PLACES.find(x=>x.i===id),el=$('#mview');if(!p||!el)return;
   el.innerHTML=`<div class="mw"><div class="mh"><div><div class="mcat">${esc(TN[p.t]||'')}${p.d!=='—'?' · '+esc(p.d)+' дүүрэг':''}</div><h2 id="mvTitle">${esc(p.n)}</h2></div><button class="x" data-mclose aria-label="Хаах">×</button></div>
@@ -1930,6 +1953,7 @@ window.UBN_EN = {
 "Газрын самбар":"Venue dashboard",
 "Бүртгүүлэх хүсэлт илгээх":"Send registration request",
 "Бүртгүүлэх":"Register",
+"Бар, караоке, ресторан олъё":"Find a bar, karaoke or restaurant","Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.":"Type a name or pick a type below. Then call or book online.","🔍 Газрын нэр бичээрэй…":"🔍 Type a place name…","✨ Бүгд":"✨ All","Нэмэлт шүүлтүүр":"More filters","➕ Газраа нэмэх":"➕ Add your place","Захиалах →":"Book →","📞 Залгах":"📞 Call","Бусад газрууд":"Other places",
 "UB Night удахгүй нээгдэнэ. Одоогоор бар, караоке, ресторан, лаунжаа үнэгүй бүртгүүлээрэй.":"UB Night is opening soon. For now, register your bar, karaoke, restaurant or lounge for free.",
 "Апп болгох":"Install app",
 "Хэсгүүд":"Sections",
