@@ -33,8 +33,10 @@
 <style>
 /* Layout: sticky top bar → filter strip → venue grid; booking opens as a side sheet (full-height bottom sheet on phones). Dark-first: it is a night-out app. */
 :root{
-  --bg:#13101F; --surface:#1D1830; --surface2:#272042; --fg:#F2EFFA; --muted:#A49DC2; --line:#352D55;
-  --accent:#FF5C93; --accent-fg:#22070F; --accent-soft:#3D1A2E; --gold:#F2B85B; --ok:#4FD39A; --busy:#2C2547; --pill-bg:rgba(0,0,0,.35);
+  --bg:#110A22; --surface:#1B1233; --surface2:#281A4A; --fg:#F4EEFF; --muted:#B4A7D8; --line:#3A2868;
+  --accent2:#FB923C; --glow:0 0 22px rgba(255,46,136,.45);
+  --bgfx:radial-gradient(55% 40% at 92% -8%,rgba(255,46,136,.22),transparent 60%),radial-gradient(50% 38% at -8% 6%,rgba(124,58,237,.32),transparent 62%),radial-gradient(40% 30% at 50% 110%,rgba(251,146,60,.12),transparent 60%);
+  --accent:#FF4D97; --accent-fg:#22070F; --accent-soft:#3D1A2E; --gold:#F2B85B; --ok:#4FD39A; --busy:#2C2547; --pill-bg:rgba(0,0,0,.35);
   --card-l1:32%; --card-l2:22%; --shadow:0 18px 50px rgba(0,0,0,.45);
   --display:"Inter","Segoe UI",system-ui,sans-serif;
   --body:"Inter","Segoe UI",system-ui,sans-serif;
@@ -42,17 +44,21 @@
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#F5F2FB; --surface:#FFFFFF; --surface2:#ECE7F6; --fg:#1B1630; --muted:#5F587B; --line:#DCD5EC;
-  --accent:#C42460; --accent-fg:#FFFFFF; --accent-soft:#FBE1EB; --gold:#7F500B; --ok:#11663F; --busy:#E2DCEF; --pill-bg:rgba(0,0,0,.5);
+  --bg:#F0F8FF; --surface:#FFFFFF; --surface2:#E0F2FE; --fg:#0F1B2D; --muted:#4A5B70; --line:#C7E3F5;
+  --accent2:#0284C7; --glow:0 8px 20px rgba(234,88,12,.25);
+  --bgfx:radial-gradient(45% 35% at 96% -6%,rgba(250,204,21,.45),transparent 60%),linear-gradient(180deg,#DDF1FF 0,#F0F8FF 380px);
+  --accent:#C2410C; --accent-fg:#FFFFFF; --accent-soft:#FFEDD5; --gold:#7F500B; --ok:#11663F; --busy:#E2DCEF; --pill-bg:rgba(0,0,0,.5);
   --card-l1:62%; --card-l2:48%; --shadow:0 18px 50px rgba(40,20,80,.18); color-scheme:light}}
 :root[data-theme="light"]{
-  --bg:#F5F2FB; --surface:#FFFFFF; --surface2:#ECE7F6; --fg:#1B1630; --muted:#5F587B; --line:#DCD5EC;
-  --accent:#C42460; --accent-fg:#FFFFFF; --accent-soft:#FBE1EB; --gold:#7F500B; --ok:#11663F; --busy:#E2DCEF; --pill-bg:rgba(0,0,0,.5);
+  --bg:#F0F8FF; --surface:#FFFFFF; --surface2:#E0F2FE; --fg:#0F1B2D; --muted:#4A5B70; --line:#C7E3F5;
+  --accent2:#0284C7; --glow:0 8px 20px rgba(234,88,12,.25);
+  --bgfx:radial-gradient(45% 35% at 96% -6%,rgba(250,204,21,.45),transparent 60%),linear-gradient(180deg,#DDF1FF 0,#F0F8FF 380px);
+  --accent:#C2410C; --accent-fg:#FFFFFF; --accent-soft:#FFEDD5; --gold:#7F500B; --ok:#11663F; --busy:#E2DCEF; --pill-bg:rgba(0,0,0,.5);
   --card-l1:62%; --card-l2:48%; --shadow:0 18px 50px rgba(40,20,80,.18); color-scheme:light}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+body{background:var(--bgfx),var(--bg);background-attachment:fixed;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -346,6 +352,31 @@ button{cursor:pointer}
 /* for venues */
 .own-hero{padding-block:32px 8px;display:grid;gap:10px}
 .soonban{display:none}
+/* 2026-12-02 брэнд: өдөр/шөнийн өнгө, утасны доод цэс, картын товч, хуваалцах */
+.tchips button[aria-pressed="true"],.go,.cta,.cact.pri{box-shadow:var(--glow)}
+.cw{flex-direction:column;border:1px solid var(--line);background:var(--surface);border-radius:20px;overflow:hidden;transition:transform .15s,border-color .15s}
+.cw:hover{transform:translateY(-3px);border-color:var(--accent)}
+.cw .card{border:0;border-radius:0;background:none}.cw .card:hover{transform:none}
+.cacts{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.cact{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font-weight:700;font-size:15px;text-decoration:none;padding:0 10px}
+.cact.pri{background:var(--accent);border-color:var(--accent);color:#fff;flex:1.6}
+.cact.ic{flex:0 0 44px;padding:0}
+.band .exph{top:auto!important;bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:90;box-shadow:var(--shadow)}
+.sqw{min-height:62px}.qfix .field.sq{position:fixed;top:var(--qtop,76px);left:max(16px,calc(50% - 574px));right:max(16px,calc(50% - 574px));width:auto;z-index:30;box-shadow:0 10px 26px rgba(0,0,0,.3);background:var(--surface)}
+#instBar{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);max-width:520px;margin:0 auto}
+#instBar span{flex:1;font-weight:600}#instBar button{border:0;border-radius:10px;padding:8px 12px;font-weight:800}
+#instBar .y{background:var(--accent);color:#fff}#instBar .n{background:none;color:var(--muted);font-size:18px}
+@media (min-width:721px){#instBar{bottom:20px}.toast{bottom:28px}}
+.nav button .ni{margin-right:4px}
+@media (max-width:720px){
+  .top .nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;justify-content:space-around;border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px)}
+  .top .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:11.5px;border-radius:16px;line-height:1.15}
+  .top .nav button .ni{font-size:20px;line-height:1;margin:0}
+  .top .nav #installBtn{display:none}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .top{backdrop-filter:none;background:var(--bg)}
+}
 /* 2026-12-02 хялбар нүүр: хайлт дээр, бусдыг нууна */
 #browse>.hero,#browse>.nyb,#browse>.promo-sec,#days{display:none!important}
 .stop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding:22px 0 6px}
@@ -629,10 +660,10 @@ button{cursor:pointer}
     <button id="themeBtn" class="langbtn" type="button" aria-label="Өдөр, шөнийн горим" title="Өдөр / шөнө">☀️</button>
     <button id="langBtn" class="langbtn" type="button" lang="en">EN</button>
     <nav class="nav" aria-label="Хэсгүүд">
-      <button data-view="browse" aria-current="true">Газрууд</button>
-      <button data-view="dash">🗺️ Газрын зураг</button>
-      <button data-view="mine">Миний захиалга<span class="count" id="mineCount"></span></button>
-      <button data-view="own">➕ Газраа нэмэх</button>
+      <button data-view="browse" aria-current="true"><span class="ni">🏠</span>Газрууд</button>
+      <button data-view="dash"><span class="ni">🗺️</span>Газрын зураг</button>
+      <button data-view="mine"><span class="ni">📅</span>Захиалга<span class="count" id="mineCount"></span></button>
+      <button data-view="own"><span class="ni">➕</span>Газраа нэмэх</button>
       <button id="installBtn" class="install" type="button">📲 Апп болгох</button>
     </nav>
   </div>
@@ -644,7 +675,7 @@ button{cursor:pointer}
       <div class="sleft">
       <h1 class="only-night">🌙 Бар, караоке, клуб олъё</h1><h1 class="only-day">☀️ Өдрийн хоолны газар олъё</h1>
       <p class="ssub">Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал. <span class="only-night">Хоолны газар харах бол ☀️ товчийг дар.</span><span class="only-day">Бар, караоке харах бол 🌙 товчийг дар.</span></p>
-      <input id="q" class="field sq" type="search" placeholder="🔍 Газрын нэр бичээрэй…" aria-label="Хайх">
+      <div class="sqw"><input id="q" class="field sq" type="search" placeholder="🔍 Газрын нэр бичээрэй…" aria-label="Хайх"></div>
       <div class="tchips" role="group" aria-label="Төрөл"><button data-type="all" aria-pressed="true">✨ Бүгд</button><button class="only-night" data-type="bar" aria-pressed="false">🍸 Bar</button><button class="only-night" data-type="beer" aria-pressed="false">🍺 Beer house</button><button class="only-night" data-type="karaoke" aria-pressed="false">🎤 Karaoke</button><button class="only-day" data-type="restaurant" aria-pressed="false">🍽️ Restaurant</button><button class="only-night" data-type="club" aria-pressed="false">🪩 Night club</button><button class="only-night" data-type="lounge" aria-pressed="false">🛋️ Lounge</button><button class="only-night" data-type="cocktail" aria-pressed="false">🍹 Cocktail bar</button><button class="only-night" data-type="fun" aria-pressed="false">🎳 Sport Lounge bar</button><button class="only-night" data-type="strip" aria-pressed="false">💃 Strip club</button><button class="only-day" data-type="hall" aria-pressed="false">🎉 Event hall</button></div>
       <div class="srow">
       <select id="district" class="field" aria-label="Дүүрэг, аймаг">
@@ -1183,6 +1214,7 @@ function renderGrid(){
   if(S.type!=='all'&&!modeOk(S.type,day)){S.type='all';document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')))}
   const list=V.filter(v=>(S.type==='all'?modeOk(v.type,day):v.type===S.type)&&(S.district==='all'||v.district===S.district)&&(!q||(v.name+' '+v.tagline+' '+(TN[v.type]||'')).toLowerCase().includes(q))&&(!day||!LQ||new RegExp(LQ,'i').test(v.name+' '+v.tagline+' '+(v.lunch||'')))&&(!S.openOnly||openNow(v))&&(!S.freeOnly||freeTonight(v,S.di)>0)&&(!S.favOnly||S.favs.includes(v.id))&&(!S.bdayOnly||pr0(v).bday)&&(!S.dateOnly||v.date)&&(!S.dealOnly||pr0(v).deal));
   const pr=v=>v.type==='hall'?PKG[0].p:minPrice(v)||0;
+  if(S.sort==='rec')list.sort((a,b)=>!!pr0(b).deal-!!pr0(a).deal);
   if(S.sort==='free')list.sort((a,b)=>freeTonight(b,S.di)-freeTonight(a,S.di));
   else if(S.sort==='price')list.sort((a,b)=>pr(a)-pr(b));
   $('#resultCount').textContent=list.length?(day&&S.type==='all'?`☀️ Өдрийн хоолтой ${list.length} газар`:`${list.length} газар олдлоо`):'Тохирох газар олдсонгүй';
@@ -1207,8 +1239,8 @@ function renderGrid(){
         ${badgesOf(v)}
         ${day&&v.lunch?`<span class="lunch">🍱 ${esc(v.lunch)}</span>`:''}
         <div class="meta">${v.district==='—'?'Байршил оруулаагүй':esc(v.district)+(isAimag(v.district)?'':' дүүрэг')} · ${hl(v.open)}–${hl(v.close)}${S.me?` · <span class="dist">📍 ${kmTxt(distKm(v))}</span>`:''}${openNow(v)?' · <span class="opennow">● Одоо нээлттэй</span>':''}${RSUM[v.id]?` · <span class="rvs">★ ${RSUM[v.id].avg} <span class="mono">(${RSUM[v.id].n})</span></span>`:''}</div>
-        <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span><span class="go">Захиалах →</span></div>
-      </div></button></div>`;
+        <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span></div>
+      </div></button><div class="cacts"><button class="cact pri" data-open="${v.id}">📅 Захиалах</button><a class="cact ic" href="${dirUrl(v)}" target="_blank" rel="noopener" aria-label="Чиглэл">🧭</a><button class="cact ic" data-share="v:${esc(v.id)}" aria-label="Хуваалцах">📤</button></div></div>`;
   }).join('')+placesHtml(PL);
 }
 function renderPromo(){
@@ -1740,7 +1772,7 @@ function placesHtml(L){if(!L||!L.length)return '';
   const cards=L.slice(0,PLIM).map(p=>{let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))%360;
     return `<div class="cw"><button class="card pl" data-place="${esc(p.i)}" style="--h:${h}"><div class="band hasimg">${bandImg(fbImg(p.t,p.i),1)}<span class="glyph">${esc(p.n[0])}</span><span><span class="pill">${esc(TN[p.t]||'')}</span><span class="pill plpill">Баталгаажаагүй</span></span></div>
       <div class="body"><h3>${esc(p.n)}</h3><div class="meta">${p.d==='—'?'':esc(p.d)+' дүүрэг'}${p.a?(p.d==='—'?'':' · ')+esc(p.a):''}</div>
-      <div class="row"><span class="price"><small>${p.p?'📞 '+esc(p.p):'Утас оруулаагүй'}</small></span><span class="go">${p.p?'📞 Залгах':'Дэлгэрэнгүй →'}</span></div></div></button></div>`}).join('');
+      </div></button><div class="cacts">${p.p?`<a class="cact pri" href="tel:${esc(p.p)}">📞 Залгах</a>`:`<button class="cact pri" data-place="${esc(p.i)}">Дэлгэрэнгүй</button>`}<a class="cact ic" href="${gmUrl(p)}" target="_blank" rel="noopener" aria-label="Газрын зураг">🧭</a><button class="cact ic" data-share="p:${esc(p.i)}" aria-label="Хуваалцах">📤</button></div></div>`}).join('');
   return `<div class="plhead"><h3>Бусад газрууд · ${L.length}</h3><p class="hint">UB Night-д хараахан бүртгүүлээгүй газрууд. Сул ширээ, цэс, онлайн захиалга байхгүй, утсаар нь залгаж захиална. Мэдээлэл: © OpenStreetMap оролцогчид.</p></div>${cards}${L.length>PLIM?`<button class="ghost plmore" data-plmore>Цааш үзэх (${L.length-PLIM})</button>`:''}`}
 function openPlace(id){const p=PLACES.find(x=>x.i===id),el=$('#mview');if(!p||!el)return;
   el.innerHTML=`<div class="mw"><div class="mh"><div><div class="mcat">${esc(TN[p.t]||'')}${p.d!=='—'?' · '+esc(p.d)+' дүүрэг':''}</div><h2 id="mvTitle">${esc(p.n)}</h2></div><button class="x" data-mclose aria-label="Хаах">×</button></div>
@@ -1759,7 +1791,28 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-plmore]')){PLIM+=48;renderGrid();return}
   const cb=e.target.closest('[data-claim]');if(cb){const p=PLACES.find(x=>x.i===cb.dataset.claim);closeMenu();S.view='own';render();window.scrollTo(0,0);
     if(p){const n=$('#jName'),t=$('#jType');if(n)n.value=p.n;if(t&&TN[p.t])t.value=TN[p.t];const ph=$('#jPhone');if(ph&&p.p&&!ph.value)ph.value=p.p;n&&n.scrollIntoView({block:'center'})}}});
-fetch('places.json').then(r=>r.json()).then(a=>{PLACES=Array.isArray(a)?a:[];if(S.view==='browse')renderBrowse();if(S.view==='dash')drawPlacePins()}).catch(()=>{});
+function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+function shareUrl(k){const i=k.indexOf(':'),t=k.slice(0,i),id=k.slice(i+1);if(t==='p'){const p=PLACES.find(x=>x.i===id);return p&&p.s?location.origin+'/g/'+p.s+'.html':location.origin+'/#p='+id}return location.origin+'/#v='+id}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const k=b.dataset.share,url=shareUrl(k),id=k.slice(k.indexOf(':')+1),nm=(k[0]==='p'?(PLACES.find(x=>x.i===id)||{}).n:(vById(id)||{}).name)||'UB Night';
+  if(navigator.share){try{await navigator.share({title:nm+' · UB Night',text:nm+' — UB Night дээр харъя',url})}catch(_){}return}
+  try{await navigator.clipboard.writeText(url);toast('🔗 Линк хуулагдлаа — Messenger-т буулгаад явуул')}catch(_){prompt('Линк:',url)}},true);
+function placeFromHash(){const m=location.hash.match(/^#(p|claim)=([\w-]+)/);if(!m||!PLACES.length)return;const id=m[2];history.replaceState(null,'',location.pathname+location.search);
+  if(m[1]==='p'){openPlace(id);return}
+  const p=PLACES.find(x=>x.i===id);if(!p)return;S.view='own';render();const n=$('#jName'),t=$('#jType'),ph=$('#jPhone');if(n)n.value=p.n;if(t&&TN[p.t])t.value=TN[p.t];if(ph&&p.p)ph.value=p.p;n&&n.scrollIntoView({block:'center'})}
+addEventListener('hashchange',placeFromHash);
+/* хайлт доош гүйлгэхэд дээр наалдана */
+(function(){const w=document.querySelector('.sqw');if(!w)return;let on=false;
+  function chk(){const h=(document.querySelector('.top')||{}).offsetHeight||70;document.documentElement.style.setProperty('--qtop',(h+8)+'px');
+    const f=S.view==='browse'&&w.getBoundingClientRect().top<h+8;if(f!==on){on=f;document.body.classList.toggle('qfix',f)}}
+  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);document.addEventListener('click',()=>setTimeout(chk,50))})();
+/* апп болгох сануулга: 2 дахь айлчлалаас */
+(function(){let n=0;try{n=+(localStorage.getItem('ubn.visits')||0)+1;localStorage.setItem('ubn.visits',n)}catch(_){}
+  addEventListener('beforeinstallprompt',()=>{let off=false;try{off=localStorage.getItem('ubn.instoff')==='1'}catch(_){}if(n<2||off||document.getElementById('instBar'))return;
+    const d=document.createElement('div');d.id='instBar';d.innerHTML='<span>📲 UB Night-ийг утсандаа апп болгох уу?</span><button class="y" type="button">Тийм</button><button class="n" type="button" aria-label="Хаах">×</button>';document.body.appendChild(d);
+    d.querySelector('.y').onclick=async()=>{d.remove();if(INSTALL){INSTALL.prompt();await INSTALL.userChoice;INSTALL=null}};
+    d.querySelector('.n').onclick=()=>{d.remove();try{localStorage.setItem('ubn.instoff','1')}catch(_){}}})})();
+fetch('places.json').then(r=>r.json()).then(a=>{PLACES=Array.isArray(a)?a:[];if(S.view==='browse')renderBrowse();placeFromHash();if(S.view==='dash')drawPlacePins()}).catch(()=>{});
 menuFromHash();
 {const m=location.hash.match(/^#v=([\w-]+)/);if(m&&vById(m[1]))openSheet(m[1])}
 /* ---------- big map of all venues (Leaflet + OpenStreetMap; directions open in Google Maps) ----------
@@ -1991,7 +2044,7 @@ window.UBN_EN = {
 "Газрын самбар":"Venue dashboard",
 "Бүртгүүлэх хүсэлт илгээх":"Send registration request",
 "Бүртгүүлэх":"Register",
-"🌙 Бар, караоке, клуб олъё":"🌙 Find a bar, karaoke or club","☀️ Өдрийн хоолны газар олъё":"☀️ Find a place for lunch","Хоолны газар харах бол ☀️ товчийг дар.":"For restaurants, tap ☀️.","Бар, караоке харах бол 🌙 товчийг дар.":"For bars and karaoke, tap 🌙.","Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.":"Type a name or pick a type below. Then call or book online.","🔍 Газрын нэр бичээрэй…":"🔍 Type a place name…","✨ Бүгд":"✨ All","Нэмэлт шүүлтүүр":"More filters","➕ Газраа нэмэх":"➕ Add your place","Захиалах →":"Book →","📞 Залгах":"📞 Call","Бусад газрууд":"Other places","Жишээ зураг":"Sample photo",
+"🌙 Бар, караоке, клуб олъё":"🌙 Find a bar, karaoke or club","☀️ Өдрийн хоолны газар олъё":"☀️ Find a place for lunch","Хоолны газар харах бол ☀️ товчийг дар.":"For restaurants, tap ☀️.","Бар, караоке харах бол 🌙 товчийг дар.":"For bars and karaoke, tap 🌙.","Нэрийг нь бич, эсвэл доороос төрлөө сонго. Тэгээд утсаар залгаж эсвэл онлайнаар захиал.":"Type a name or pick a type below. Then call or book online.","🔍 Газрын нэр бичээрэй…":"🔍 Type a place name…","✨ Бүгд":"✨ All","Нэмэлт шүүлтүүр":"More filters","➕ Газраа нэмэх":"➕ Add your place","Захиалах →":"Book →","📞 Залгах":"📞 Call","Бусад газрууд":"Other places","Газрууд":"Places","Захиалга":"Bookings","Газраа нэмэх":"Add place","📅 Захиалах":"📅 Book","📲 UB Night-ийг утсандаа апп болгох уу?":"📲 Add UB Night to your phone?","Тийм":"Yes","Жишээ зураг":"Sample photo",
 "UB Night удахгүй нээгдэнэ. Одоогоор бар, караоке, ресторан, лаунжаа үнэгүй бүртгүүлээрэй.":"UB Night is opening soon. For now, register your bar, karaoke, restaurant or lounge for free.",
 "Апп болгох":"Install app",
 "Хэсгүүд":"Sections",
