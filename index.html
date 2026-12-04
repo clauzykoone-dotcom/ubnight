@@ -1213,6 +1213,8 @@ const isDay=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-c
 function lunchNow(){const el=document.getElementById('lunchNow');if(!el)return;const L=V.filter(v=>v.lunch),open=L.filter(openNow).length,h=new Date().getHours();
   const hs=document.getElementById('hsLunch');if(hs)hs.textContent=L.length;
   el.textContent=h>=11&&h<15?`⏰ Үдийн цайны цаг · одоо ${open} газар нээлттэй`:h<11?`⏰ Үдийн цай 11:00-оос · ${L.length} газар ширээ хүлээж байна`:`🌇 Өнөөдрийн үдийн цай дууслаа · маргааш 11:00-оос`}
+/* ТҮР (2026-12-04): бүртгэлтэй газрууд (Sinn, Diamond)-ыг жагсаалтын доод талд. Буцаахдаа REAL_LAST=false. */
+var REAL_LAST=true;
 function renderGrid(){
   const q=S.q.trim().toLowerCase(),day=isDay();lunchNow();
   if(S.type!=='all'&&!modeOk(S.type,day)){S.type='all';document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')))}
@@ -1228,7 +1230,7 @@ function renderGrid(){
   {const T=list.length+PL.length;if(!(S.sort==='near'&&S.me))$('#resultCount').textContent=T?T+' газар олдлоо':'Тохирох газар олдсонгүй'}
   if(!list.length&&PL.length){$('#grid').innerHTML=placesHtml(PL);return}
   if(!list.length){$('#grid').innerHTML=(S.favOnly&&!S.favs.length?'<div class="empty">Хадгалсан газар алга. Картын ♡ товчийг дарж хадгална.</div>':'<div class="empty">Энэ шүүлтүүрт тохирох газар алга. Өөр өдөр, дүүрэг сонгоод үзээрэй.</div>');return}
-  $('#grid').innerHTML=list.map(v=>{
+  const CARDS=list.map(v=>{
     const f=freeTonight(v,S.di),unit=UW[v.type];
     const cls=f===0?'none':f<=3?'low':'';
     const pk=peakOn(v,S.di);
@@ -1245,7 +1247,8 @@ function renderGrid(){
         <div class="meta">${v.district==='—'?'Байршил оруулаагүй':esc(v.district)+(isAimag(v.district)?'':' дүүрэг')} · ${hl(v.open)}–${hl(v.close)}${S.me?` · <span class="dist">📍 ${kmTxt(distKm(v))}</span>`:''}${openNow(v)?' · <span class="opennow">● Одоо нээлттэй</span>':''}${RSUM[v.id]?` · <span class="rvs">★ ${RSUM[v.id].avg} <span class="mono">(${RSUM[v.id].n})</span></span>`:''}</div>
         <div class="row"><span class="price mono">${v.type==='hall'?fmt(PKG[0].p)+'<small> /хүнээс</small>':HOURLY(v.type)?fmt(minPrice(v))+'<small> /цаг</small>':'<small>Захиалга үнэгүй</small>'}</span></div>
       </div></button><div class="cacts"><button class="cact pri" data-open="${v.id}">📅 Захиалах</button><a class="cact ic" href="${dirUrl(v)}" target="_blank" rel="noopener" aria-label="Чиглэл">🧭</a><button class="cact ic" data-share="v:${esc(v.id)}" aria-label="Хуваалцах">📤</button></div></div>`;
-  }).join('')+placesHtml(PL);
+  }).join('');
+  $('#grid').innerHTML=REAL_LAST?placesHtml(PL)+CARDS:CARDS+placesHtml(PL);
 }
 function renderPromo(){
   const el=document.getElementById('promoRow');if(!el)return;
