@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="mn">
+<meta charset="utf-8">
+<title>Найзуудын тоглоом — UB Night</title>
+<link rel="canonical" href="https://ubnight.mn/togloom.html">
+<meta name="description" content="Бар, караоке, үдэшлэг дээр нэг утсаар тоглох 3 тоглоом: Үнэн эсвэл Даалгавар, Би хэзээ ч, Мафи. Үнэгүй, бүртгэлгүй.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UB Night">
+<meta property="og:url" content="https://ubnight.mn/togloom.html">
+<meta property="og:title" content="UB Night — Найзуудын тоглоом 🎲">
+<meta property="og:description" content="Үнэн эсвэл Даалгавар · Би хэзээ ч · Мафи — нэг утсаар, үнэгүй.">
+<meta property="og:image" content="https://ubnight.mn/og.png">
+<meta name="theme-color" content="#1E0A3C">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script>try{const t=localStorage.getItem('zahialya.theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(_){}</script>
+<style>
+/* Games page: one phone passed around the table. Same palette as index.html (dark-first). */
+:root{
+  --bg:#110A22; --surface:#1B1233; --surface2:#281A4A; --fg:#F4EEFF; --muted:#B4A7D8; --line:#3A2868;
+  --accent:#FF4D97; --accent-fg:#22070F; --accent2:#FB923C; --gold:#F2B85B; --ok:#4FD39A; --bad:#FF6B6B;
+  --bgfx:radial-gradient(55% 40% at 92% -8%,rgba(255,46,136,.22),transparent 60%),radial-gradient(50% 38% at -8% 6%,rgba(124,58,237,.32),transparent 62%),radial-gradient(40% 30% at 50% 110%,rgba(251,146,60,.12),transparent 60%);
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#F0F8FF; --surface:#FFFFFF; --surface2:#E0F2FE; --fg:#0F1B2D; --muted:#4A5B70; --line:#C7E3F5;
+  --accent:#C2410C; --accent-fg:#FFFFFF; --accent2:#0284C7; --gold:#7F500B; --ok:#11663F; --bad:#B91C1C;
+  --bgfx:radial-gradient(45% 35% at 96% -6%,rgba(250,204,21,.45),transparent 60%),linear-gradient(180deg,#DDF1FF 0,#F0F8FF 380px);
+  --shadow:0 18px 50px rgba(40,20,80,.18); color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F0F8FF; --surface:#FFFFFF; --surface2:#E0F2FE; --fg:#0F1B2D; --muted:#4A5B70; --line:#C7E3F5;
+  --accent:#C2410C; --accent-fg:#FFFFFF; --accent2:#0284C7; --gold:#7F500B; --ok:#11663F; --bad:#B91C1C;
+  --bgfx:radial-gradient(45% 35% at 96% -6%,rgba(250,204,21,.45),transparent 60%),linear-gradient(180deg,#DDF1FF 0,#F0F8FF 380px);
+  --shadow:0 18px 50px rgba(40,20,80,.18); color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bgfx),var(--bg);background-attachment:fixed;color:var(--fg);font:15px/1.5 "Inter","Segoe UI",system-ui,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.top .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:18px}
+.top .home img{width:30px;height:30px;border-radius:9px}
+.top .home b{background:linear-gradient(90deg,#A78BFA,#FF4D97,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .back{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+h1{font-size:28px;line-height:1.15;margin:14px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 18px}
+.games{display:grid;gap:12px}
+.gcard{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.gcard .ic{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#6D28D9,#DB2777 60%,#F97316)}
+.gcard b{display:block;font-size:17px}
+.gcard span{color:var(--muted);font-size:13.5px}
+.gcard .go{margin-left:auto;font-size:20px;color:var(--accent)}
+.cta{margin-top:22px;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.cta a{color:var(--accent);font-weight:700;text-decoration:none}
+.note{color:var(--muted);font-size:12.5px;margin-top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.label{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:12px;padding:11px 12px;font:inherit}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:var(--surface2);color:var(--fg);border:1px solid var(--line)}
+.btn.big{width:100%;font-size:17px;padding:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 6px 6px 12px;font-size:14px}
+.chip button{border:0;background:var(--bg);width:22px;height:22px;border-radius:50%;font-size:12px;line-height:1}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.turn{text-align:center;color:var(--muted);font-weight:600;margin:4px 0 10px}
+.turn b{color:var(--fg);font-size:22px;display:block}
+.card{min-height:220px;display:grid;place-items:center;text-align:center;padding:26px 20px;border-radius:24px;font-size:22px;font-weight:700;line-height:1.35;background:linear-gradient(150deg,#2A1458,#5B1A4A 55%,#7A2E1C);color:#FFF6FB;box-shadow:var(--shadow);margin:6px 0 14px;position:relative}
+.card small{position:absolute;top:12px;left:0;right:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.card.pop{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card.pop{animation:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.count{color:var(--muted);font-size:12.5px;text-align:center;margin-top:10px}
+.steps{margin:0;padding-left:20px}
+.steps li{margin:6px 0}
+.steps li.done{color:var(--muted);text-decoration:line-through}
+.plist{display:grid;gap:8px;margin:10px 0}
+.pl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:10px 12px}
+.pl.out{opacity:.45;text-decoration:line-through}
+.pl .r{margin-left:auto;font-size:13px;color:var(--muted)}
+.pl button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
+.role{font-size:54px;line-height:1}
+.win{text-align:center;font-size:22px;font-weight:800;margin:10px 0}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-size:20px;font-weight:700}
+.stepper output{min-width:30px;text-align:center;font-weight:800;font-size:18px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./" aria-label="UB Night — нүүр"><img src="icon-192.png" alt="" onerror="this.onerror=null;this.src='brand/icon-192.png'"><span>UB <b>Night</b></span></a>
+    <button class="back" id="backBtn" type="button" hidden>← Тоглоомууд</button>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+/* Three party games for one phone: Truth or Dare, Never Have I Ever, Mafia (role dealer + narrator script).
+   No backend; player names are kept in localStorage on this device only. */
+var $=function(s){return document.querySelector(s)};
+var app=$('#app'),backBtn=$('#backBtn');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(k,d){try{var v=localStorage.getItem('ubn.games.'+k);return v?JSON.parse(v):d}catch(_){return d}}
+function save(k,v){try{localStorage.setItem('ubn.games.'+k,JSON.stringify(v))}catch(_){}}
+
+/* A deck that never repeats a card until every card has been shown. */
+function Deck(cards){this.cards=cards;this.pile=[]}
+Deck.prototype.next=function(){if(!this.pile.length)this.pile=shuffle(this.cards);return this.pile.pop()};
+
+var TRUTH={
+  soft:[
+    'Хамгийн сүүлд хэнд худлаа хэлсэн бэ?','Энэ ширээнд суугаа хүмүүсээс хэнтэй нь арлын ганц өдрийг өнгөрөөмөөр байна?','Утсандаа хамгийн сүүлд хэнийг хайсан бэ?','Хамгийн ичгүүртэй хоч чинь юу байсан бэ?','Бага байхдаа юунаас хамгийн их айдаг байсан бэ?','Хамгийн сүүлд хэзээ уйлсан бэ, яагаад?','Хэзээ ч хэнд ч хэлж байгаагүй жижиг нууцаа хэл.','Хамгийн муу бэлэг юу авч байсан бэ?','Энд байгаа хүмүүсээс хэнийх нь амьдралыг нэг өдөр туулмаар байна?','Хамгийн сүүлд хэний дуудлагыг санаатайгаар аваагүй вэ?','Ангийнхнаас хэнд нь нууцаар дурлаж байсан бэ?','Хамгийн дуртай караоке дуу чинь юу вэ, яагаад?','Хамгийн сүүлд юунд хамгийн их мөнгө үрсэн бэ?','Хамгийн муу болзоо чинь ямар байсан бэ?','Утасныхаа галерейд байгаа хамгийн хачин зургаа тайлбарла.','Хэнтэй нь хамгийн удаан муудалцаж байсан бэ?','Багадаа хэн болохыг мөрөөддөг байсан бэ?','Хэрвээ 1 өдөр үл үзэгдэх бол юу хийх вэ?','Хамгийн сүүлд хэзээ шалгалтанд хуулсан бэ?','Чамд байгаа хамгийн хачин дадал юу вэ?','Энэ ширээнд хэн хамгийн сайхан инээдтэй вэ?','Шинэ жилээр юуг нь хамгийн их хүсэж байна?','Мессежээ буруу хүн рүү явуулж байсан уу? Юу гэж бичсэн бэ?','Хамгийн их хэрэглэдэг эможи чинь аль вэ?','Ямар дууг нууцаар хамгийн их сонсдог вэ?','Хамгийн сүүлд хэн рүү 1 цагаас удаан ярьсан бэ?','Хамгийн их бахархдаг зүйл чинь юу вэ?','Энэ жилийн хамгийн инээдтэй мөч чинь юу байв?','Хэрвээ одоо шууд аялалд гарвал хаашаа явах вэ, хэнийг авч явах вэ?','Энд байгаа хүмүүсийн талаар анх ямар сэтгэгдэл төрсөн бэ?'
+  ],
+  bold:[
+    'Энд байгаа хүмүүсээс хэнийг нь хамгийн царайлаг/хөөрхөн гэж боддог вэ?','Хамгийн сүүлд хэнтэй болзсон бэ?','Хуучин хайртдаа одоо ч гэсэн мессеж бичихийг хүсдэг үү?','Сошиал дээр нууцаар хэнийг нь шалгаж харж байсан бэ?','Хамгийн том худал чинь юу байсан бэ?','Энд байгаа хүнээс нэгнийх нь юуг нь өөрчлөх вэ?','Хэнд нь хамгийн сүүлд атаархсан бэ?','Хайртай хүнээсээ нуудаг нэг зүйлээ хэл.','Хамгийн сүүлд хэнд «за, очно» гэчихээд очоогүй вэ?','Утасныхаа хамгийн сүүлийн 3 хайлтыг уншиж өг.','Хүнтэй анх танилцахад юуг нь хамгийн түрүүнд хардаг вэ?','Ямар нэгэн хүнийг «ghost» хийж байсан уу, яагаад?','Энэ ширээнээс хэнийх нь нууцыг хамгийн их мэдмээр байна?','Хамгийн сүүлд хэнд «хайртай» гэж хэлсэн бэ?','Өөрийнхөө хамгийн муу зан чанар юу гэж боддог вэ?','Хэзээ нэгэн цагт хоёр хүнтэй зэрэг үерхэж байсан уу?','Хамгийн муу «эхний мессеж» чинь юу байсан бэ?','Хэзээ ч дахиж очихгүй гэсэн газар чинь хаана вэ, яагаад?','Энд байгаа хэн нэгэнд хэлж амжаагүй үг байна уу?','Хэрвээ хуучин хайрт чинь одоо орж ирвэл яах вэ?'
+  ]
+};
+var DARE={
+  soft:[
+    'Дараагийн дууг караокед хамгийн түрүүнд дуул.','Ширээн дээрх хүн болгонд 1 магтаал хэл.','10 секунд тахианы бүжиг хий.','Утсандаа хамгийн сүүлд авсан зургаа бүгдэд үзүүл.','Хамгийн дуртай дууныхаа нэг мөрийг 3 янзын хоолойгоор дуул.','Баруун талын хүнээ 30 секунд дуурай.','Дараагийн 2 тойрогт зөвхөн шивнэж ярь.','Ширээнээс нэг хүн сонгоод түүнийг сурвалжлагч шиг ярилц.','Өөрийнхөө тухай 1 үнэн, 1 худал хэл — бусад нь тааг.','Хамгийн инээдтэй царайгаа гаргаж селфи ав.','Нүдээ аниад 20 секунд «модель»-ийн алхаа хий.','Зүүн талын хүндээ 30 секунд мөрөн дээр нь массаж хий.','Нэг амьтны дуу гаргаж бусад нь таах хүртэл үргэлжлүүл.','Ширээнд байгаа хүмүүсийн нэрээр 4 мөр шүлэг зохио.','Дараагийн тойрог хүртэл бүх өгүүлбэрээ «Хайрт минь» гэж эхлүүл.','Хамгийн сүүлд үзсэн киноныхоо гол дүрийг дуурай.','Утсаа 2 тойрог баруун талын хүнд өг.','1 минутын турш инээхгүй бай — бусад нь инээлгэх гэж оролдоно.','Хамгийн дуртай TikTok бүжгээ хий.','Ширээн дээр байгаа 1 зүйлийг 30 секунд зарж үзүүл.','Өөрийгөө 3 эможигоор тайлбарла.','Бүгдэд нэг нэг хоч өг, тоглоом дуустал тэр хочоор дууд.','Дараагийн захиалгыг өгөхдөө зөвхөн дуулж хэл.','10 удаа суугаад бос.','Хэлний тэсвэр хэл: «Шар шувуу шаргал шавар шуудайд» 3 удаа хурдан.'
+  ],
+  bold:[
+    'Утасныхаа сүүлийн мессежийг чангаар уншиж өг.','Сошиал дээрээ «Энэ шөнө үнэхээр гоё байна 🌙» гэж story тавь.','Ширээнээс нэг хүнд 30 секунд нүд салгалгүй хар.','Хамгийн сүүлд мессеж бичсэн хүндээ «Чамайг санаж байна» гэж бич (дараа нь тайлбарлаж болно).','Зүүн талын хүн чиний сошиал дээр 1 пост лайк дарж өгнө.','Хамгийн романтик дуугаа ширээнд байгаа нэг хүнд зориулж дуул.','Нэг хүнд хэзээ ч хэлж байгаагүй үнэнээ хэл.','Энд байгаа хүмүүсээс нэгнийг сонгоод түүнтэй слоу бүжиг хий.','Хуучин найздаа «Сайн уу, юу байна?» гэж бич.','Утсаа нээгээд бүгд 10 секунд галерейг чинь гүйлгэж харна.','Ширээнд байгаа хүмүүс чамд шинэ профайл зураг сонгож өгнө — 1 цаг тавь.','Хамгийн муу пик-ап мөрөө баруун талынхандаа хэл.','Дараагийн хүний сонгосон хүнд магтаалын мессеж бич.','Сүүлийн 5 хайлтаа бүгдэд үзүүл.','Ширээнд байгаа хамгийн өндөр хүнийг 10 секунд тэвэр.'
+  ]
+};
+var NEVER={
+  soft:[
+    'Би хэзээ ч караокед дууны үгээ мартаж байгаагүй.','Би хэзээ ч онгоцонд сууж байгаагүй.','Би хэзээ ч хичээлээ тасалж байгаагүй.','Би хэзээ ч утсаа ус руу унагаж байгаагүй.','Би хэзээ ч хоолоо шатааж байгаагүй.','Би хэзээ ч кино театрт унтаж байгаагүй.','Би хэзээ ч өөр хүнд мессеж буруу илгээж байгаагүй.','Би хэзээ ч автобусны буудлаа өнгөрч байгаагүй.','Би хэзээ ч төрсөн өдрөө мартагдаж байгаагүй.','Би хэзээ ч алдартай хүнтэй зураг авахуулж байгаагүй.','Би хэзээ ч гэрийн даалгавраа хуулж байгаагүй.','Би хэзээ ч нэг цувралыг нэг шөнө үзэж дуусгаж байгаагүй.','Би хэзээ ч гадаадад гарч байгаагүй.','Би хэзээ ч хотын тээврийн картаа гээж байгаагүй.','Би хэзээ ч шүдний эмчээс айж байгаагүй.','Би хэзээ ч өглөө 5 цагт унтаж байгаагүй.','Би хэзээ ч тэмцээнд түрүүлж байгаагүй.','Би хэзээ ч хүний нэрийг буруу дуудаж байгаагүй.','Би хэзээ ч гэртээ түлхүүрээ мартаж үлдээж байгаагүй.','Би хэзээ ч хүмүүсийн өмнө унаж байгаагүй.','Би хэзээ ч дуу бичлэг хийж байгаагүй.','Би хэзээ ч хоолны дэглэм барьж үзээгүй.','Би хэзээ ч хөдөө айлд хонож байгаагүй.','Би хэзээ ч морь унаж байгаагүй.','Би хэзээ ч цасан хүн хийж байгаагүй.','Би хэзээ ч Google-д өөрийнхөө нэрийг хайж байгаагүй.','Би хэзээ ч бүтэн өдөр утсаа огт хараагүй байгаагүй.','Би хэзээ ч анги, хамт олныхоо чатыг «mute» хийж байгаагүй.','Би хэзээ ч Шинэ жилийн шөнө унтаж өнгөрөөж байгаагүй.','Би хэзээ ч нэг өдөрт 5 аяга кофе ууж байгаагүй.'
+  ],
+  bold:[
+    'Би хэзээ ч хуучин хайртаа сошиал дээр нууцаар шалгаж байгаагүй.','Би хэзээ ч нэг өдөр 2 өөр хүнтэй болзож байгаагүй.','Би хэзээ ч эцэг эхдээ хаана байгаагаа худлаа хэлж байгаагүй.','Би хэзээ ч болзоонд хоцорч очиж байгаагүй.','Би хэзээ ч найзынхаа хайртад дурлаж байгаагүй.','Би хэзээ ч хүнийг «ghost» хийж байгаагүй.','Би хэзээ ч мессежээ уншаад санаатайгаар хариу бичээгүй байгаагүй.','Би хэзээ ч анх харсан хүндээ дурлаж байгаагүй.','Би хэзээ ч нууц аккаунттай байгаагүй.','Би хэзээ ч шөнө дунд хуучин хайрт руугаа мессеж бичиж байгаагүй.','Би хэзээ ч найзынхаа нууцыг хэлчихээд гэмшиж байгаагүй.','Би хэзээ ч болзооноос «яаралтай ажил гарлаа» гээд зугтаж байгаагүй.','Би хэзээ ч хүний хуучин зургийг санамсаргүй «лайк» дарж байгаагүй.','Би хэзээ ч хүнийг блоклож байгаагүй.','Би хэзээ ч найздаа «зүгээр» гээд дотроо уурлаж байгаагүй.','Би хэзээ ч хэн нэгэнд бичсэн мессежээ илгээгээд устгаж байгаагүй.','Би хэзээ ч энэ ширээнд байгаа хэн нэгний талаар хов ярьж байгаагүй.','Би хэзээ ч хайртайгаа салаад дахиад нийлж байгаагүй.','Би хэзээ ч өөрийн зургийг 20 удаа дахин авч байгаагүй.','Би хэзээ ч «эхний мессежийг чи бич» гээд 1 долоо хоног хүлээж байгаагүй.'
+  ]
+};
+
+var G={view:'home'};
+function show(v){G.view=v;backBtn.hidden=(v==='home');window.scrollTo(0,0);R[v]()}
+backBtn.onclick=function(){show('home')};
+
+/* Shared player-name editor (names are optional for the card games, required for Mafia). */
+function playersBlock(min){
+  var ps=load('players',[]);
+  return '<p class="label">Тоглогчид'+(min?' (хамгийн багадаа '+min+')':' (заавал биш)')+'</p>'+
+    '<div class="row"><input class="field" id="pname" maxlength="20" placeholder="Нэр бичээд + дар" autocomplete="off"><button class="btn" id="padd" type="button">+</button></div>'+
+    '<div class="chips" id="plist">'+ps.map(function(p,i){return '<span class="chip">'+esc(p)+'<button type="button" data-rm="'+i+'" aria-label="'+esc(p)+' хасах">✕</button></span>'}).join('')+'</div>';
+}
+function wirePlayers(onChange){
+  var inp=$('#pname');
+  function add(){var v=inp.value.trim();if(!v)return;var ps=load('players',[]);if(ps.length>=20)return;ps.push(v);save('players',ps);onChange()}
+  $('#padd').onclick=add;inp.onkeydown=function(e){if(e.key==='Enter')add()};
+  $('#plist').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;var ps=load('players',[]);ps.splice(+b.dataset.rm,1);save('players',ps);onChange()};
+}
+function levelSeg(){var l=load('level','soft');return '<p class="label">Түвшин</p><div class="seg" id="lvl"><button type="button" data-l="soft" aria-pressed="'+(l==='soft')+'">😇 Энгийн</button><button type="button" data-l="bold" aria-pressed="'+(l==='bold')+'">🌶️ Зоримог 18+</button></div>'}
+function wireLevel(onChange){$('#lvl').onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;save('level',b.dataset.l);onChange()}}
+function deckFor(src){var l=load('level','soft');return l==='bold'?src.soft.concat(src.bold):src.soft}
+
+var R={};
+R.home=function(){
+  app.innerHTML='<h1>🎲 Найзуудын тоглоом</h1><p class="sub">Бар, караоке, үдэшлэг дээр нэг утсаар тоглоно. Үнэгүй, бүртгэлгүй.</p>'+
+  '<div class="games">'+
+  '<button class="gcard" type="button" data-g="td"><span class="ic">🎯</span><span><b>Үнэн эсвэл Даалгавар</b><span>Ээлжээрээ үнэнээ хэлэх үү, даалгавар биелүүлэх үү. 2+ хүн</span></span><span class="go">›</span></button>'+
+  '<button class="gcard" type="button" data-g="never"><span class="ic">🙋</span><span><b>Би хэзээ ч…</b><span>Хийж байсан бол гараа өргө. Хэн нь хамгийн олон удаа? 3+ хүн</span></span><span class="go">›</span></button>'+
+  '<button class="gcard" type="button" data-g="mafia"><span class="ic">🕵️</span><span><b>Мафи</b><span>Утас дүрийг нууцаар хуваарилж, хөтлөгчийн үүргийг гүйцэтгэнэ. 5–16 хүн</span></span><span class="go">›</span></button>'+
+  '</div>'+
+  '<div class="cta">🎤 Тоглох газраа олоогүй юу? <a href="./">Бар, караоке, лаунж хайх →</a></div>'+
+  '<p class="note">Архи уухыг шаардахгүй — торгууль, оноогоо өөрсдөө тохир. 🌶️ Зоримог түвшин 18+ насныханд.</p>';
+  app.onclick=function(e){var b=e.target.closest('[data-g]');if(b)show(b.dataset.g)};
+};
+
+/* ---------- Truth or Dare ---------- */
+R.td=function(){
+  var ps=load('players',[]),turn=0,decks={t:new Deck(deckFor(TRUTH)),d:new Deck(deckFor(DARE))};
+  function setup(){
+    app.onclick=null;
+    app.innerHTML='<h1>🎯 Үнэн эсвэл Даалгавар</h1><div class="panel">'+playersBlock(0)+'<hr>'+levelSeg()+'<hr><button class="btn big" id="start" type="button">Эхлэх</button></div>';
+    wirePlayers(setup);wireLevel(setup);
+    $('#start').onclick=function(){ps=load('players',[]);decks={t:new Deck(deckFor(TRUTH)),d:new Deck(deckFor(DARE))};turn=0;play(null)};
+  }
+  function play(card){
+    var who=ps.length?ps[turn%ps.length]:null;
+    app.innerHTML=(who?'<p class="turn">Ээлж<b>'+esc(who)+'</b></p>':'')+
+      (card?'<div class="card pop"><small>'+(card.k==='t'?'Үнэн':'Даалгавар')+'</small>'+esc(card.text)+'</div>'
+           :'<div class="card"><small>Сонго</small>Үнэн үү, Даалгавар уу?</div>')+
+      (card?'<button class="btn big" id="nextp" type="button">'+(ps.length?'Дараагийн хүн →':'Дараагийнх →')+'</button>'
+           :'<div class="two"><button class="btn big" id="pt" type="button">🗣️ Үнэн</button><button class="btn big ghost" id="pd" type="button">🔥 Даалгавар</button></div>')+
+      '<p class="count"><a href="#" id="tdset">⚙️ Тоглогч, түвшин солих</a></p>';
+    if(card)$('#nextp').onclick=function(){turn++;play(null)};
+    else{$('#pt').onclick=function(){play({k:'t',text:decks.t.next()})};$('#pd').onclick=function(){play({k:'d',text:decks.d.next()})}}
+    $('#tdset').onclick=function(e){e.preventDefault();setup()};
+  }
+  setup();
+};
+
+/* ---------- Never Have I Ever ---------- */
+R.never=function(){
+  var deck,n=0,score={};
+  function setup(){
+    app.onclick=null;
+    app.innerHTML='<h1>🙋 Би хэзээ ч…</h1><div class="panel"><p class="hint" style="margin:0 0 12px">Карт уншина. Тэр зүйлийг <b>хийж байсан</b> хүмүүс гараа өргөнө. Нэр нэмбэл хэн нь хамгийн олон удаа гараа өргөснийг тоолно.</p>'+playersBlock(0)+'<hr>'+levelSeg()+'<hr><button class="btn big" id="start" type="button">Эхлэх</button></div>';
+    wirePlayers(setup);wireLevel(setup);
+    $('#start').onclick=function(){deck=new Deck(deckFor(NEVER));n=0;score={};next()};
+  }
+  function next(){
+    var ps=load('players',[]),text=deck.next();n++;
+    var board=ps.length?'<p class="label">Хэн хийж байсан бэ? (дарж тэмдэглэ)</p><div class="chips" id="who">'+ps.map(function(p){return '<button class="chip" type="button" data-p="'+esc(p)+'" aria-pressed="false" style="padding:8px 14px">'+esc(p)+' · '+(score[p]||0)+'</button>'}).join('')+'</div>':'';
+    app.innerHTML='<div class="card pop"><small>Карт '+n+'</small>'+esc(text)+'</div>'+board+
+      '<button class="btn big" id="nx" type="button">Дараагийн карт →</button>'+
+      (ps.length&&n>1?'<p class="count">🏆 Тэргүүлж байгаа: '+esc(leader(ps))+'</p>':'')+
+      '<p class="count"><a href="#" id="nvset">⚙️ Тоглогч, түвшин солих</a></p>';
+    var picked={};
+    if(ps.length)$('#who').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;var p=b.dataset.p,on=!picked[p];picked[p]=on;b.setAttribute('aria-pressed',String(on));b.style.background=on?'var(--accent)':'';b.style.color=on?'var(--accent-fg)':''};
+    $('#nx').onclick=function(){Object.keys(picked).forEach(function(p){if(picked[p])score[p]=(score[p]||0)+1});next()};
+    $('#nvset').onclick=function(e){e.preventDefault();setup()};
+  }
+  function leader(ps){var best=null;ps.forEach(function(p){if(best===null||(score[p]||0)>(score[best]||0))best=p});return best+' ('+(score[best]||0)+')'}
+  setup();
+};
+
+/* ---------- Mafia: deal roles one by one, then walk the narrator through night/day ---------- */
+var ROLES={
+  mafia:{ic:'🕵️',name:'Мафи',team:'mafia',tip:'Шөнө бусад мафитайгаа нүдээ нээж, нэг хүнийг сонгоно. Өдөр бусдыг итгүүлж, илрэхгүй бай.'},
+  doctor:{ic:'🩺',name:'Эмч',team:'town',tip:'Шөнө нэг хүнийг (өөрийгөө ч) аварна. Мафийн сонгосон хүнийг таавал тэр амьд үлдэнэ.'},
+  cop:{ic:'👮',name:'Цагдаа',team:'town',tip:'Шөнө нэг хүнийг заана. Хөтлөгч тэр хүн мафи мөн эсэхийг толгой дохиж хэлнэ.'},
+  citizen:{ic:'🙂',name:'Иргэн',team:'town',tip:'Шөнө нүдээ анина. Өдөр ярилцаж, мафийг олж санал өгнө.'}
+};
+R.mafia=function(){
+  var cfg=load('mafia',{doctor:true,cop:true}),M;
+  function mafiaCount(n){return Math.max(1,Math.floor(n/4))}
+  function setup(){
+    app.onclick=null;
+    var ps=load('players',[]),n=ps.length,ok=n>=5&&n<=16;
+    app.innerHTML='<h1>🕵️ Мафи</h1><div class="panel">'+playersBlock(5)+
+      '<hr><p class="label">Дүрүүд</p>'+
+      '<div class="chips"><span class="chip" style="padding:8px 14px">🕵️ Мафи: '+(n?mafiaCount(n):'—')+'</span>'+
+      '<button class="chip" type="button" id="tdoc" aria-pressed="'+cfg.doctor+'" style="padding:8px 14px">'+(cfg.doctor?'✅':'⬜')+' 🩺 Эмч</button>'+
+      '<button class="chip" type="button" id="tcop" aria-pressed="'+cfg.cop+'" style="padding:8px 14px">'+(cfg.cop?'✅':'⬜')+' 👮 Цагдаа</button></div>'+
+      '<p class="hint">Хөтлөгч тоглохгүй — утсаа барина. Бусад нь ээлжээр утсаа авч дүрээ нууцаар харна.</p>'+
+      '<hr><button class="btn big" id="deal" type="button"'+(ok?'':' disabled')+'>Дүр хуваарилах</button>'+
+      (ok?'':'<p class="hint">5–16 тоглогчийн нэр нэмнэ үү (одоо '+n+').</p>')+'</div>';
+    wirePlayers(setup);
+    $('#tdoc').onclick=function(){cfg.doctor=!cfg.doctor;save('mafia',cfg);setup()};
+    $('#tcop').onclick=function(){cfg.cop=!cfg.cop;save('mafia',cfg);setup()};
+    if(ok)$('#deal').onclick=function(){deal(ps)};
+  }
+  function deal(ps){
+    var roles=[],k=mafiaCount(ps.length);
+    for(var i=0;i<k;i++)roles.push('mafia');
+    if(cfg.doctor)roles.push('doctor');
+    if(cfg.cop)roles.push('cop');
+    while(roles.length<ps.length)roles.push('citizen');
+    roles=shuffle(roles);
+    M={players:ps.map(function(p,i){return{name:p,role:roles[i],alive:true}}),i:0,round:1};
+    pass();
+  }
+  function pass(){
+    if(M.i>=M.players.length){narrate();return}
+    var p=M.players[M.i];
+    app.innerHTML='<div class="panel" style="text-align:center"><p class="label">'+(M.i+1)+' / '+M.players.length+'</p>'+
+      '<p style="font-size:20px;margin:6px 0 14px">Утсаа <b>'+esc(p.name)+'</b>-д өг</p>'+
+      '<p class="hint">Бусад нь бүү хар 🙈</p><hr><button class="btn big" id="peek" type="button">Би '+esc(p.name)+' — дүрээ харах</button></div>';
+    $('#peek').onclick=function(){
+      var r=ROLES[p.role];
+      var mates=p.role==='mafia'?M.players.filter(function(q){return q.role==='mafia'&&q!==p}).map(function(q){return q.name}):[];
+      app.innerHTML='<div class="card pop"><small>'+esc(p.name)+' — чиний дүр</small><div><div class="role">'+r.ic+'</div>'+r.name+
+        (mates.length?'<div style="font-size:15px;font-weight:600;margin-top:8px">Хамтрагч: '+mates.map(esc).join(', ')+'</div>':'')+'</div></div>'+
+        '<p class="hint" style="text-align:center">'+r.tip+'</p><hr><button class="btn big" id="hide" type="button">Нуугаад дараагийн хүнд өг</button>';
+      $('#hide').onclick=function(){M.i++;pass()};
+    };
+  }
+  function alive(){return M.players.filter(function(p){return p.alive})}
+  function winner(){
+    var a=alive(),m=a.filter(function(p){return p.role==='mafia'}).length;
+    if(m===0)return 'town';if(m>=a.length-m)return 'mafia';return null;
+  }
+  function narrate(){
+    var w=winner(),a=alive();
+    if(w){
+      app.innerHTML='<div class="panel"><div class="win">'+(w==='town'?'🎉 Иргэд яллаа!':'🕵️ Мафи яллаа!')+'</div><p class="label">Хэн хэн байсан бэ</p><div class="plist">'+
+        M.players.map(function(p){return '<div class="pl'+(p.alive?'':' out')+'">'+ROLES[p.role].ic+' '+esc(p.name)+'<span class="r">'+ROLES[p.role].name+'</span></div>'}).join('')+'</div>'+
+        '<button class="btn big" id="again" type="button">Дахин тоглох</button></div>'+
+        '<div class="cta">🍻 Дараагийн тоглолтоо хаана хийх вэ? <a href="./">Газар олох →</a></div>';
+      $('#again').onclick=function(){deal(load('players',[]))};
+      return;
+    }
+    var steps=['🌙 «Бүгд нүдээ ань» гэж хэл.','🕵️ «Мафи нүдээ нээж, нэг хүнийг сонго» — хэнийг сонгосныг санаж ав, тэгээд «Мафи нүдээ ань».'];
+    if(cfg.doctor)steps.push('🩺 «Эмч нүдээ нээж, аврах хүнээ сонго» → «Эмч нүдээ ань».');
+    if(cfg.cop)steps.push('👮 «Цагдаа нүдээ нээж, нэг хүнийг заа» → мафи бол толгой дохи, үгүй бол сэгсэр → «Цагдаа нүдээ ань».');
+    steps.push('☀️ «Бүгд нүдээ нээ» — шөнө юу болсныг зарла.','🗣️ Ярилцаад санал хураа. Хамгийн олон санал авсан хүнийг доор «Гаргах» дар.');
+    app.innerHTML='<p class="turn">Тойрог<b>'+M.round+'</b></p><div class="panel"><p class="label">Хөтлөгчийн дараалал (дарж тэмдэглэ)</p><ol class="steps" id="steps">'+
+      steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+
+      '<hr><p class="label">Тоглогчид — '+a.length+' амьд</p><div class="plist">'+
+      M.players.map(function(p,i){return '<div class="pl'+(p.alive?'':' out')+'">'+esc(p.name)+
+        (p.alive?'<button type="button" data-out="'+i+'" style="margin-left:auto">Гаргах</button>':'<span class="r">'+ROLES[p.role].ic+' '+ROLES[p.role].name+'</span>')+'</div>'}).join('')+'</div>'+
+      '<p class="hint">Шөнө алагдсан болон санал хураалтаар гарсан хүнийг «Гаргах»-аар хас. Дүр нь зөвхөн гарсны дараа харагдана.</p>'+
+      '<hr><button class="btn big" id="nextr" type="button">Дараагийн тойрог →</button></div>';
+    $('#steps').onclick=function(e){var li=e.target.closest('li');if(li)li.classList.toggle('done')};
+    app.querySelectorAll('[data-out]').forEach(function(b){b.onclick=function(){M.players[+b.dataset.out].alive=false;narrate()}});
+    $('#nextr').onclick=function(){M.round++;narrate()};
+  }
+  setup();
+};
+
+show('home');
+</script>

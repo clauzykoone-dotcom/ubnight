@@ -1,5 +1,6 @@
 /* UB Night — English dictionary (Mongolian → English). Longest keys are matched first, whole-word only. */
 window.UBN_EN = {
+"Тоглоом":"Games",
 "UB Night — Улаанбаатарын бар, караоке, лаунж, эвент заал захиалга":"UB Night — Book bars, karaoke, lounges and event halls in Ulaanbaatar",
 "UB Night — нүүр":"UB Night — home",
 "Улаанбаатарын бар, ресторан, караоке, лаунж, стрип клаб, эвент заалуудыг нэг дороос хараад сул өрөө, ширээ, танхимаа сонгоно. Захиалга үнэгүй, төлбөрөө газар дээр нь төлнө. Бялуу, чимэглэл, DJ, хөтлөгч, буцахдаа жолоочийг хүртэл хамт захиална":"See Ulaanbaatar's bars, restaurants, karaoke, lounges, strip clubs and event halls in one place and pick a free room, table or hall. Booking is free and you pay at the venue. Add a cake, decorations, a DJ, an MC and even a driver home in the same booking",
