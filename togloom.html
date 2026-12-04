@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <title>Найзуудын тоглоом — UB Night</title>
 <link rel="canonical" href="https://ubnight.mn/togloom.html">
-<meta name="description" content="Бар, караоке, үдэшлэг дээр нэг утсаар тоглох 3 тоглоом: Үнэн эсвэл Даалгавар, Би хэзээ ч, Мафи. Үнэгүй, бүртгэлгүй.">
+<meta name="description" content="Бар, караоке, үдэшлэг, болзоон дээр нэг утсаар тоглох 4 тоглоом: Үнэн эсвэл Даалгавар, Би хэзээ ч, Мафи, Анхны болзоо. Үнэгүй, бүртгэлгүй.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UB Night">
 <meta property="og:url" content="https://ubnight.mn/togloom.html">
 <meta property="og:title" content="UB Night — Найзуудын тоглоом 🎲">
-<meta property="og:description" content="Үнэн эсвэл Даалгавар · Би хэзээ ч · Мафи — нэг утсаар, үнэгүй.">
+<meta property="og:description" content="Үнэн эсвэл Даалгавар · Би хэзээ ч · Мафи · Анхны болзоо — нэг утсаар, үнэгүй.">
 <meta property="og:image" content="https://ubnight.mn/og.png">
 <meta name="theme-color" content="#1E0A3C">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -148,6 +148,19 @@ var NEVER={
   ]
 };
 
+/* First date: two people, three decks. "this or that" cards count how often both picked the same side. */
+var DATE={
+  meet:[
+    'Чамайг хамгийн сайн мэддэг хүн чамайг 3 үгээр яаж тодорхойлох вэ?','Хамгийн дуртай хоол чинь юу вэ, хаана хамгийн амттай нь байдаг вэ?','Төгс амралтын өдөр чинь ямар байдаг вэ?','Сүүлд үзсэн хамгийн гоё кино эсвэл цуврал чинь юу вэ?','Багадаа хэн болохыг мөрөөддөг байсан бэ?','Одоо утсан дээр чинь хамгийн их сонсогдож байгаа дуу аль вэ?','Хамгийн их аялахыг хүсдэг газар чинь хаана вэ?','Чөлөөт цагаараа юу хийх дуртай вэ?','Чамд ямар нэг нууц авьяас бий юу?','Хамгийн сүүлд юунд чангаар инээсэн бэ?','Өглөөний хүн үү, шөнийн хүн үү?','Хамгийн дуртай улирал чинь аль вэ, яагаад?','Хамгийн сүүлд шинээр юу сурсан бэ?','Ах дүүтэй юу? Тэдэнтэйгээ ямар харилцаатай вэ?','Хамгийн дуртай хүүхэд насны дурсамж чинь юу вэ?','Нохой юу, муур уу?','Хэрвээ одоо ажлаа солих бол юу хийх вэ?','Хамгийн дуртай ном, подкаст эсвэл YouTube суваг чинь юу вэ?','Ямар хоол хийж чаддаг вэ?','Улаанбаатарт хамгийн дуртай газар чинь хаана вэ?'
+  ],
+  deep:[
+    'Чиний амьдралд хамгийн их нөлөөлсөн хүн хэн бэ?','Юуг хийхдээ цаг хугацаагаа мартдаг вэ?','Хамгийн их бахархдаг зүйл чинь юу вэ?','5 жилийн дараа өөрийгөө хаана байна гэж төсөөлдөг вэ?','Найзаас хамгийн их үнэлдэг чанар чинь юу вэ?','Хамгийн сүүлд хэзээ ганцаараа удаан бодож суусан бэ, юуны талаар?','Чамд «гэр» гэдэг юу вэ — газар уу, хүн үү, мэдрэмж үү?','Хэрвээ айдасгүй байсан бол юу хийх байсан бэ?','Амьдралдаа хамгийн хэцүү байсан үе юу байсан, юу тусалсан бэ?','Чамайг юу хамгийн их баярлуулдаг вэ?','Ямар нэг зүйлд бодлоо өөрчилж байсан уу? Юу нөлөөлсөн бэ?','Хайрыг хэрхэн илэрхийлдэг вэ — үгээр, үйлдлээр, бэлгээр, цаг заваар уу?','Хүнд итгэхэд юу хэрэгтэй вэ?','Чамд хамгийн чухал 3 зүйл юу вэ?','Хэнд ч хэлээгүй мөрөөдөл байна уу?','Өнгөрсөн жилээс юу сурсан бэ?','Харилцаанд хамгийн чухал зүйл юу гэж боддог вэ?','Ямар хүн болохыг хүсдэг вэ?','Чамд ямар нэг уламжлал эсвэл ёс заншил бий юу?','Энэ болзооны талаар одоогоор юу гэж бодож байна? 😊'
+  ],
+  pick:[
+    ['🏔️ Уул','🏖️ Далай'],['☕ Кофе','🍵 Цай'],['🎬 Кино','🎤 Караоке'],['🌅 Өглөө эрт','🌙 Шөнө орой'],['🍕 Пицца','🍜 Цуйван'],['📱 Мессеж','📞 Дуудлага'],['🏠 Гэртээ кино','🎉 Гадуур үдэшлэг'],['🐶 Нохой','🐱 Муур'],['✈️ Аялал','🛋️ Амралт гэртээ'],['🎁 Бэлэг','⏰ Цаг зав'],['🍰 Амтат','🧂 Давслаг'],['📚 Ном','🎮 Тоглоом'],['❄️ Өвөл','☀️ Зун'],['🗺️ Төлөвлөгөөтэй','🎲 Санаандгүй'],['🎸 Рок','🎧 Хип-хоп'],['🏙️ Хот','🏕️ Хөдөө'],['🍳 Гэрийн хоол','🍽️ Ресторан'],['📸 Зураг авах','👀 Зүгээр харах'],['🌧️ Бороотой өдөр','🌤️ Нартай өдөр'],['💬 Ярих','👂 Сонсох']
+  ]
+};
+
 var G={view:'home'};
 function show(v){G.view=v;backBtn.hidden=(v==='home');window.scrollTo(0,0);R[v]()}
 backBtn.onclick=function(){show('home')};
@@ -171,11 +184,12 @@ function deckFor(src){var l=load('level','soft');return l==='bold'?src.soft.conc
 
 var R={};
 R.home=function(){
-  app.innerHTML='<h1>🎲 Найзуудын тоглоом</h1><p class="sub">Бар, караоке, үдэшлэг дээр нэг утсаар тоглоно. Үнэгүй, бүртгэлгүй.</p>'+
+  app.innerHTML='<h1>🎲 Найзуудын тоглоом</h1><p class="sub">Бар, караоке, үдэшлэг, болзоон дээр нэг утсаар тоглоно. Үнэгүй, бүртгэлгүй.</p>'+
   '<div class="games">'+
   '<button class="gcard" type="button" data-g="td"><span class="ic">🎯</span><span><b>Үнэн эсвэл Даалгавар</b><span>Ээлжээрээ үнэнээ хэлэх үү, даалгавар биелүүлэх үү. 2+ хүн</span></span><span class="go">›</span></button>'+
   '<button class="gcard" type="button" data-g="never"><span class="ic">🙋</span><span><b>Би хэзээ ч…</b><span>Хийж байсан бол гараа өргө. Хэн нь хамгийн олон удаа? 3+ хүн</span></span><span class="go">›</span></button>'+
   '<button class="gcard" type="button" data-g="mafia"><span class="ic">🕵️</span><span><b>Мафи</b><span>Утас дүрийг нууцаар хуваарилж, хөтлөгчийн үүргийг гүйцэтгэнэ. 5–16 хүн</span></span><span class="go">›</span></button>'+
+  '<button class="gcard" type="button" data-g="date"><span class="ic">💕</span><span><b>Анхны болзоо</b><span>Танилцах, гүнзгий асуулт, «Аль нь вэ?» — хэр таарч байгаагаа хар. 2 хүн</span></span><span class="go">›</span></button>'+
   '</div>'+
   '<div class="cta">🎤 Тоглох газраа олоогүй юу? <a href="./">Бар, караоке, лаунж хайх →</a></div>'+
   '<p class="note">Архи уухыг шаардахгүй — торгууль, оноогоо өөрсдөө тохир. 🌶️ Зоримог түвшин 18+ насныханд.</p>';
@@ -311,6 +325,41 @@ R.mafia=function(){
     $('#steps').onclick=function(e){var li=e.target.closest('li');if(li)li.classList.toggle('done')};
     app.querySelectorAll('[data-out]').forEach(function(b){b.onclick=function(){M.players[+b.dataset.out].alive=false;narrate()}});
     $('#nextr').onclick=function(){M.round++;narrate()};
+  }
+  setup();
+};
+
+/* ---------- First date ---------- */
+R.date=function(){
+  var names=load('date',['','']),mode='meet',decks,turn=0,picks=0,match=0;
+  function setup(){
+    app.onclick=null;
+    app.innerHTML='<h1>💕 Анхны болзоо</h1><div class="panel">'+
+      '<p class="hint" style="margin:0 0 12px">Ээлжээр асуулт уншиж, хоёулаа хариулна. Утсаа ширээн дээр тавиад л болно.</p>'+
+      '<p class="label">Нэрс (заавал биш)</p><div class="two"><input class="field" id="n1" maxlength="20" placeholder="Нэг" value="'+esc(names[0])+'"><input class="field" id="n2" maxlength="20" placeholder="Хоёр" value="'+esc(names[1])+'"></div>'+
+      '<hr><button class="btn big" id="start" type="button">Эхлэх</button></div>'+
+      '<div class="cta">🕯️ Болзох газар хайж байна уу? <a href="./">Болзоонд тохиромжтой газрууд →</a></div>';
+    $('#start').onclick=function(){names=[$('#n1').value.trim(),$('#n2').value.trim()];save('date',names);decks={meet:new Deck(DATE.meet),deep:new Deck(DATE.deep),pick:new Deck(DATE.pick)};turn=0;picks=0;match=0;play()};
+  }
+  function who(){var n=names[turn%2];return n||(turn%2?'Хоёр дахь хүн':'Нэг дэх хүн')}
+  function play(){
+    var seg='<div class="seg" id="dm"><button type="button" data-m="meet" aria-pressed="'+(mode==='meet')+'">😊 Танилцах</button><button type="button" data-m="deep" aria-pressed="'+(mode==='deep')+'">🤔 Гүнзгий</button><button type="button" data-m="pick" aria-pressed="'+(mode==='pick')+'">⚡ Аль нь?</button></div>';
+    var body;
+    if(mode==='pick'){
+      var c=decks.pick.next();
+      body='<div class="card pop"><small>3 гэж тоолоод зэрэг хэл</small><div>'+esc(c[0])+'<div style="font-size:15px;opacity:.75;margin:8px 0">эсвэл</div>'+esc(c[1])+'</div></div>'+
+        '<div class="two"><button class="btn big" id="same" type="button">💞 Таарлаа</button><button class="btn big ghost" id="diff" type="button">🙃 Өөр</button></div>'+
+        (picks?'<p class="count">Таарсан: '+match+' / '+picks+' ('+Math.round(match*100/picks)+'%)</p>':'');
+    }else{
+      body='<p class="turn">Асуух ээлж<b>'+esc(who())+'</b></p><div class="card pop"><small>'+(mode==='meet'?'Танилцах':'Гүнзгий')+'</small>'+esc(decks[mode].next())+'</div>'+
+        '<button class="btn big" id="nextq" type="button">Дараагийн асуулт →</button>';
+    }
+    app.innerHTML='<h1 style="font-size:22px">💕 '+(names[0]&&names[1]?esc(names[0])+' & '+esc(names[1]):'Анхны болзоо')+'</h1>'+seg+body+
+      '<p class="count"><a href="#" id="dset">⚙️ Нэр солих</a></p>';
+    $('#dm').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;play()};
+    if(mode==='pick'){$('#same').onclick=function(){picks++;match++;play()};$('#diff').onclick=function(){picks++;play()}}
+    else $('#nextq').onclick=function(){turn++;play()};
+    $('#dset').onclick=function(e){e.preventDefault();setup()};
   }
   setup();
 };
